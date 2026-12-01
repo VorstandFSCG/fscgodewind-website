@@ -474,6 +474,9 @@
     .anfrage-feld { flex: 1; min-width: 200px; }
     .anfrage-feld label { display: block; font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 5px; }
     .anfrage-feld input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .form-status { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+    .form-status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .form-status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
     .login-kasten { max-width: 440px; margin: 35px auto; background: #f8fafc; border: 2px solid var(--navy); border-radius: 12px; padding: 28px; text-align: center; }
     .login-kasten input[type="password"] { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 14px 0; text-align: center; }
@@ -664,8 +667,8 @@
         <h2>⛵ Mitsegeln im FSC Godewind</h2>
         <p style="font-size: 17px; color: #334155;">Du besitzt kein eigenes Boot, möchtest aber gerne auf dem Saaler Bodden segeln? Im FSC Godewind freuen sich viele Bootseigner sowie die Crews unserer Zeesboote und Traditionssegler bei Feierabendtörns und Vereinsregatten über helfende Hände und interessierte Mitsegler an Bord.</p>
 
-        <form name="mitsegel-anfrage" method="POST" data-netlify="true" class="anfrage-box" style="background: var(--sky-light); border-color: #7dd3fc;">
-          <input type="hidden" name="form-name" value="mitsegel-anfrage">
+        <form id="mitsegel-form" action="https://formspree.io/f/mnpdepa" method="POST" class="anfrage-box" style="background: var(--sky-light); border-color: #7dd3fc;">
+          <input type="hidden" name="_subject" value="Neue Mitsegel-Anfrage (Website FSC Godewind)">
           <h3 style="margin-top: 0;">👋 Unverbindlich zum Mitsegeln melden</h3>
           <p style="font-size: 14px; margin-bottom: 16px;">Schreib uns ganz unkompliziert, wer du bist und worauf du Lust hast (z. B. Feierabendtörn, als Vorschoter bei Regatten mitfahren oder auf einem Zeesboot mitanpacken) – wir stellen gerne den Kontakt im Verein her!</p>
           <div class="anfrage-zeile">
@@ -686,6 +689,7 @@
             <button type="submit" class="button" style="background: var(--navy); padding: 12px 22px; font-size: 15px;">✉️ Mitsegel-Anfrage direkt absenden</button>
             <button type="button" class="button" style="background: var(--sky); padding: 12px 22px; font-size: 15px;" onclick="zeigeSeite('mitglied')">📝 Oder direkt zum Online-Mitgliedsantrag →</button>
           </div>
+          <div id="mitsegel-status" class="form-status"></div>
         </form>
       </section>
 
@@ -777,37 +781,38 @@
           </div>
         </div>
 
-        <form name="clubraum-reservierung" method="POST" data-netlify="true" class="nicht-drucken anfrage-box">
-          <input type="hidden" name="form-name" value="clubraum-reservierung">
+        <form id="clubraum-form" action="https://formspree.io/f/mnpdepa" method="POST" class="nicht-drucken anfrage-box">
+          <input type="hidden" name="_subject" value="Neue Clubraum-Reservierungsanfrage (FSC Godewind)">
           <h3 style="margin-top: 0;">📩 Clubraum-Reservierung anfragen</h3>
           <p style="font-size: 14px; margin-bottom: 15px;">Klicke oben im Kalender auf einen freien Tag (oder gib das Datum hier ein) und sende deine Anfrage direkt an den Vorstand:</p>
           <div class="anfrage-zeile">
             <div class="anfrage-feld">
               <label>Vor- und Nachname *</label>
-              <input type="text" id="anf-name" name="verantwortlich" required placeholder="z. B. Max Mustermann">
+              <input type="text" id="anf-name" name="Verantwortlich" required placeholder="z. B. Max Mustermann">
             </div>
             <div class="anfrage-feld">
               <label>E-Mail oder Telefon für Rückantwort *</label>
-              <input type="text" id="anf-kontakt" name="kontakt" required placeholder="z. B. max@beispiel.de">
+              <input type="text" id="anf-kontakt" name="Kontakt" required placeholder="z. B. max@beispiel.de">
             </div>
           </div>
           <div class="anfrage-zeile">
             <div class="anfrage-feld">
               <label>Gewünschtes Datum (TT.MM.JJJJ oder Zeitraum) *</label>
-              <input type="text" id="anf-datum" name="datum" required placeholder="z. B. 15.05.2027">
+              <input type="text" id="anf-datum" name="Datum" required placeholder="z. B. 15.05.2027">
             </div>
             <div class="anfrage-feld">
               <label>Uhrzeit / Zeitraum *</label>
-              <input type="text" id="anf-zeit" name="zeit" required placeholder="z. B. ganztägig oder ab 18:00 Uhr">
+              <input type="text" id="anf-zeit" name="Zeitraum" required placeholder="z. B. ganztägig oder ab 18:00 Uhr">
             </div>
           </div>
           <div class="anfrage-zeile">
             <div class="anfrage-feld">
               <label>Anlass der Nutzung / Bemerkung *</label>
-              <input type="text" id="anf-anlass" name="anlass" required placeholder="z. B. Privatveranstaltung / Seglertreffen">
+              <input type="text" id="anf-anlass" name="Anlass" required placeholder="z. B. Privatveranstaltung / Seglertreffen">
             </div>
           </div>
           <button type="submit" class="button" style="background: #16a34a; padding: 12px 22px; font-size: 15px;">✉️ Reservierungsanfrage absenden</button>
+          <div id="clubraum-status" class="form-status"></div>
         </form>
 
         <div class="nicht-drucken" style="margin-top: 25px; text-align: center;">
@@ -915,7 +920,7 @@
         <hr style="border:0; border-top:1px solid var(--border); margin: 25px 0;">
         <h3>Datenschutzerklärung (DSGVO)</h3>
         <p style="font-size: 14px; color: #475569;">
-          Diese Webseite kommt ohne Werbe- oder Tracking-Cookies aus. Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage innerhalb des Vereins verwendet. Auf den Unterseiten „Anfahrt“ (OpenStreetMap) und „Wind & Wetter“ (Windy) werden externe Inhalte der jeweiligen Anbieter geladen.
+          Diese Webseite kommt ohne Werbe- oder Tracking-Cookies aus. Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage innerhalb des Vereins verwendet. Auf den Unterseiten „Anfahrt“ (OpenStreetMap), „Wind & Wetter“ (Windy) und „Belegung Clubraum“ (Google Kalender) werden Inhalte der jeweiligen Anbieter geladen.
         </p>
       </section>
 
@@ -931,6 +936,141 @@
   <script src="archiv.js"></script>
 
   <script>
+    var GOOGLE_KALENDER_ID = "ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db@group.calendar.google.com";
+    var googleKalenderEintraege = [];
+    var googleKalenderStatus = "lade";
+
+    function bindeFormspreeFormular(formId, statusId, erfolgsText) {
+      var form = document.getElementById(formId);
+      var statusEl = document.getElementById(statusId);
+      if (!form || !statusEl) return;
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        var daten = new FormData(form);
+        statusEl.className = "form-status";
+        statusEl.textContent = "Anfrage wird gesendet...";
+        statusEl.style.display = "block";
+
+        fetch(form.action, {
+          method: "POST",
+          body: daten,
+          headers: { "Accept": "application/json" }
+        }).then(function(response) {
+          if (response.ok) {
+            form.reset();
+            statusEl.className = "form-status ok";
+            statusEl.textContent = erfolgsText;
+          } else {
+            statusEl.className = "form-status err";
+            statusEl.textContent = "❌ Senden fehlgeschlagen. Bitte versuche es erneut oder schreibe direkt an info@fscgodewind-wustrow.de.";
+          }
+        }).catch(function() {
+          statusEl.className = "form-status err";
+          statusEl.textContent = "❌ Netzwerkfehler beim Senden. Bitte prüfe deine Internetverbindung.";
+        });
+      });
+    }
+
+    function parseIcalDatum(raw) {
+      var val = raw.split(":")[1];
+      if (!val) return null;
+      val = val.trim();
+      var y = parseInt(val.substring(0, 4), 10);
+      var m = parseInt(val.substring(4, 6), 10) - 1;
+      var d = parseInt(val.substring(6, 8), 10);
+      var hatZeit = val.indexOf("T") !== -1;
+      var uhrzeit = "";
+      if (hatZeit && val.length >= 13) {
+        var hh = val.substring(9, 11);
+        var mm = val.substring(11, 13);
+        if (val.endsWith("Z")) {
+          var utcDate = new Date(Date.UTC(y, m, d, parseInt(hh, 10), parseInt(mm, 10)));
+          y = utcDate.getFullYear();
+          m = utcDate.getMonth();
+          d = utcDate.getDate();
+          uhrzeit = pad2(utcDate.getHours()) + ":" + pad2(utcDate.getMinutes()) + " Uhr";
+        } else {
+          uhrzeit = hh + ":" + mm + " Uhr";
+        }
+      }
+      return { datum: new Date(y, m, d), hatZeit: hatZeit, uhrzeit: uhrzeit };
+    }
+
+    function parseIcsText(icsText) {
+      var entfaltet = icsText.replace(/\r?\n[ \t]/g, "");
+      var zeilen = entfaltet.split(/\r?\n/);
+      var events = [];
+      var aktuell = null;
+
+      for (var i = 0; i < zeilen.length; i++) {
+        var z = zeilen[i];
+        if (z === "BEGIN:VEVENT") {
+          aktuell = {};
+        } else if (z === "END:VEVENT" && aktuell) {
+          if (aktuell.start) {
+            var ende = aktuell.ende || aktuell.start;
+            if (!aktuell.hatZeit && ende.getTime() > aktuell.start.getTime()) {
+              ende = new Date(ende.getFullYear(), ende.getMonth(), ende.getDate() - 1);
+            }
+            var titelText = aktuell.summary || "Clubraum reserviert";
+            var kl = "eintrag-privat";
+            if (titelText.toLowerCase().indexOf("verein") !== -1) kl = "eintrag-verein";
+            if (titelText.toLowerCase().indexOf("gesperrt") !== -1 || titelText.toLowerCase().indexOf("reinigung") !== -1) kl = "eintrag-gesperrt";
+
+            var deDatum = pad2(aktuell.start.getDate()) + "." + pad2(aktuell.start.getMonth() + 1) + "." + aktuell.start.getFullYear();
+            events.push({
+              start: aktuell.start,
+              ende: ende,
+              datumText: deDatum,
+              zeit: aktuell.uhrzeit || "ganztägig",
+              titel: titelText,
+              klasse: kl
+            });
+          }
+          aktuell = null;
+        } else if (aktuell) {
+          if (z.indexOf("DTSTART") === 0) {
+            var pStart = parseIcalDatum(z);
+            if (pStart) {
+              aktuell.start = pStart.datum;
+              aktuell.hatZeit = pStart.hatZeit;
+              aktuell.uhrzeit = pStart.uhrzeit;
+            }
+          } else if (z.indexOf("DTEND") === 0) {
+            var pEnde = parseIcalDatum(z);
+            if (pEnde) aktuell.ende = pEnde.datum;
+          } else if (z.indexOf("SUMMARY:") === 0) {
+            aktuell.summary = z.substring(8).replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\n/g, " ");
+          }
+        }
+      }
+      return events;
+    }
+
+    function ladeGoogleKalenderLive() {
+      var icsUrl = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(GOOGLE_KALENDER_ID) + "/public/basic.ics";
+      var proxy1 = "https://corsproxy.io/?" + encodeURIComponent(icsUrl);
+      var proxy2 = "https://api.allorigins.win/raw?url=" + encodeURIComponent(icsUrl);
+
+      fetch(proxy1)
+        .then(function(r) { if (!r.ok) throw new Error("Proxy 1"); return r.text(); })
+        .catch(function() { return fetch(proxy2).then(function(r) { if (!r.ok) throw new Error("Proxy 2"); return r.text(); }); })
+        .then(function(text) {
+          if (text && text.indexOf("BEGIN:VCALENDAR") !== -1) {
+            googleKalenderEintraege = parseIcsText(text);
+            googleKalenderStatus = "ok";
+          } else {
+            googleKalenderStatus = "fehler";
+          }
+          zeichneMonatsKalender();
+        })
+        .catch(function() {
+          googleKalenderStatus = "fehler";
+          zeichneMonatsKalender();
+        });
+    }
+
     function pruefePasswort() {
       var eingabe = document.getElementById('passwort-feld').value.trim();
       var gespeichertesPasswort = (typeof CLUB_INTERN_PASSWORT !== 'undefined') ? CLUB_INTERN_PASSWORT : "awhsg10";
@@ -1131,6 +1271,9 @@
           }
         });
       }
+      if (googleKalenderEintraege.length > 0) {
+        gesamt = gesamt.concat(googleKalenderEintraege);
+      }
       return gesamt;
     }
 
@@ -1138,8 +1281,12 @@
       var box = document.getElementById('clubraum-diagnose');
       if (!box) return;
       var alle = alleClubraumEintraegeSammeln();
+      var liveInfo = (googleKalenderStatus === "ok")
+        ? '<span style="color:#15803d; font-weight:700;">● Live-Abgleich mit Vereinskalender aktiv</span>'
+        : (googleKalenderStatus === "lade" ? '<span>⏳ Lade aktuelle Belegungen...</span>' : '');
+
       if (alle.length === 0) {
-        box.innerHTML = '⚠️ <strong>Hinweis:</strong> Noch keine Clubraum-Termine geladen. Klicke oben rechts auf <strong>„📂 Datei termine.js direkt wählen“</strong>, falls deine gespeicherte Datei nicht automatisch gefunden wurde.';
+        box.innerHTML = (liveInfo ? liveInfo + ' – ' : '') + 'Aktuell sind noch keine zukünftigen Belegungen eingetragen.';
         return;
       }
       var chips = alle.map(function(e) {
@@ -1148,7 +1295,8 @@
         return '<span class="sprung-chip" onclick="springeZuMonat(' + m + ', ' + j + ')">📅 ' + e.datumText + ': ' + e.titel + '</span>';
       }).join('');
 
-      box.innerHTML = '<strong>Eingetragene Clubraum-Belegungen (Klick springt direkt zum Monat):</strong><br>' + chips;
+      box.innerHTML = (liveInfo ? '<div style="margin-bottom:6px;">' + liveInfo + '</div>' : '') +
+        '<strong>Eingetragene Clubraum-Belegungen (Klick springt direkt zum Monat):</strong><br>' + chips;
     }
 
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -1248,9 +1396,13 @@
         }
       } catch(e) {}
 
+      bindeFormspreeFormular("clubraum-form", "clubraum-status", "✅ Vielen Dank! Deine Reservierungsanfrage wurde erfolgreich an den Vorstand gesendet.");
+      bindeFormspreeFormular("mitsegel-form", "mitsegel-status", "✅ Vielen Dank! Deine Mitsegel-Anfrage wurde gesendet – wir melden uns in Kürze bei dir.");
+
       baueJahrestermineUndArchivAuf();
       zeichneMonatsKalender();
       baueInternDokumenteAuf();
+      ladeGoogleKalenderLive();
     });
   </script>
 </body>
