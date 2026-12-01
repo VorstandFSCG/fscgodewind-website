@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>FSC Godewind - Verwaltung</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #e8eef3; margin: 0; padding: 20px; color: #222; }
+    .container { max-width: 980px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #1a3c5e; margin-top: 0; border-bottom: 3px solid #f3c212; padding-bottom: 10px; }
+    h2 { color: #1a3c5e; background: #eef5fc; padding: 10px 15px; border-left: 5px solid #3782c8; margin-top: 35px; }
+    .termin-box { border: 2px solid #ccd6e0; border-radius: 6px; padding: 15px; margin-bottom: 15px; background: #f9fbfd; }
+    .termin-box.im-archiv { background: #f4f4f4; border-color: #bbb; }
+    .zeile { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .feld { flex: 1; min-width: 150px; }
+    label { display: block; font-size: 13px; font-weight: bold; color: #1a3c5e; margin-bottom: 4px; }
+    input[type="text"], select, textarea { width: 100%; padding: 8px; border: 1px solid #aaa; border-radius: 4px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 14px; }
+    textarea { height: 80px; resize: vertical; }
+    .input-mit-knopf { display: flex; gap: 6px; }
+    .btn { padding: 9px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; white-space: nowrap; }
+    .btn-datei { background: #e2eaf2; color: #1a3c5e; border: 1px solid #3782c8; }
+    .btn-datei:hover { background: #3782c8; color: white; }
+    .btn-leeren { background: #eee; color: #555; border: 1px solid #ccc; padding: 9px 10px; }
+    .btn-neu { background: #3782c8; color: white; margin-bottom: 15px; font-size: 14px; }
+    .btn-speichern { background: #28a745; color: white; font-size: 16px; padding: 14px 25px; position: sticky; bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    .btn-loeschen { background: #dc3545; color: white; padding: 6px 12px; font-size: 12px; float: right; }
+    .hilfe { background: #fff8e1; border-left: 4px solid #f3c212; padding: 12px; margin-bottom: 20px; font-size: 14px; line-height: 1.5; }
+    .passwort-kasten { background: #f0f6fc; border: 2px solid #3782c8; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⚓ FSC Godewind – Verwaltungs-Zentrale</h1>
+
+  <!-- BEREICH 1: JAHRESTERMINE & ARCHIV -->
+  <h2>1. Aktuelles, Jahrestermine & Archiv (Berichte/Bilder)</h2>
+  <div class="hilfe">
+    <strong>Neu – Einfach ins Archiv verschieben:</strong> Rechts oben bei jedem Termin kannst du wählen, ob er unter <strong>„Aktuelles & Termine“</strong> oder im <strong>„Archiv (Berichte & Bilder)“</strong> angezeigt werden soll!
+  </div>
+  <button class="btn btn-neu" onclick="neuerTermin()">+ Neuen Termin / Bericht hinzufügen</button>
+  <div id="termin-liste"></div>
+
+  <!-- BEREICH 2: CLUBRAUM-BELEGUNG -->
+  <h2>2. Clubraum-Belegung (Private Reservierungen & Sperrungen)</h2>
+  <div class="hilfe">
+    Datum bitte mit Punkt eintragen, z. B. <strong>15.11.2026</strong> (oder Zeitraum: <strong>20.11.2026 - 22.11.2026</strong>).
+  </div>
+  <button class="btn btn-neu" onclick="neueBelegung()">+ Neue Clubraum-Reservierung eintragen</button>
+  <div id="clubraum-liste"></div>
+
+  <!-- BEREICH 3: CLUB-INTERN -->
+  <h2>3. 🔒 Club-Intern (Passwortschutz & Offizielle Dokumente)</h2>
+  
+  <div class="passwort-kasten">
+    <div class="zeile" style="margin-bottom: 0;">
+      <div class="feld" style="max-width: 320px;">
+        <label>🔑 Passwort für „Club-Intern“:</label>
+        <input type="text" id="intern-passwort-input" oninput="internPasswort = this.value" style="font-weight: bold; color: #1a3c5e;">
+      </div>
+      <div class="feld">
+        <label>Interne Bekanntmachung / Begrüßungstext:</label>
+        <input type="text" id="intern-hinweis-input" oninput="internHinweis = this.value">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-neu" onclick="neuesInternDokument()">+ Offizielles Dokument hinzufügen</button>
+  <div id="intern-dok-liste"></div>
+
+  <hr style="margin: 30px 0;">
+  <button class="btn btn-speichern" onclick="speichereDatei()">💾 Alle Änderungen in termine.js speichern</button>
+</div>
+
+<script>
+  document.write('<script src="termine.js?t=' + new Date().getTime() + '"><\/script>');
+</script>
+
+<script>
+  let daten = (typeof VEREINS_TERMINE !== 'undefined') ? VEREINS_TERMINE : [
+    {
+      datum: "20.03.2027",
+      zeit: "18:00 Uhr",
+      titel: "Ordentliche Mitgliederversammlung",
+      ort: "Clubraum Wustrow",
+      text: "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Jahresversammlung ein.",
+      dokumente: "",
+      bilder: "",
+      archiv: false
+    },
+    {
+      datum: "10.10.2026",
+      zeit: "10:00 Uhr",
+      titel: "Absegeln 2026",
+      ort: "Hafen Wustrow",
+      text: "Bei bestem Herbstwetter haben wir gemeinsam die Segelsaison 2026 ausklingen lassen.",
+      dokumente: "",
+      bilder: "",
+      archiv: true
+    }
+  ];
+
+  let clubraumDaten = (typeof CLUBRAUM_BELEGUNG !== 'undefined') ? CLUBRAUM_BELEGUNG : [
+    { datum: "15.11.2026", zeit: "ab 18:00 Uhr", anlass: "Vereinsabend", verantwortlich: "Vorstand", status: "Vereinsveranstaltung" },
+    { datum: "28.11.2026", zeit: "ganztägig", anlass: "Private Feier", verantwortlich: "Sportfreund", status: "Privat reserviert" }
+  ];
+
+  // Passwort fest auf "awhsg10" voreingestellt
+  let internPasswort = "awhsg10";
+  let internHinweis = (typeof CLUB_INTERN_HINWEIS !== 'undefined') ? CLUB_INTERN_HINWEIS : "Willkommen im internen Mitgliederbereich des FSC Godewind e.V. Hier findet Ihr alle offiziellen Vereinsdokumente, Ordnungen und Formulare.";
+
+  let internDokumente = (typeof CLUB_INTERN_DOKUMENTE !== 'undefined') ? CLUB_INTERN_DOKUMENTE : [
+    { titel: "Satzung des FSC Godewind e.V.", kategorie: "Satzung & Ordnungen", stand: "Aktuelle Fassung", datei: "Satzung.pdf" },
+    { titel: "Hafen- und Platzordnung", kategorie: "Satzung & Ordnungen", stand: "2026", datei: "Hafenordnung.pdf" },
+    { titel: "Gebührenordnung / Beitragsordnung", kategorie: "Satzung & Ordnungen", stand: "2026", datei: "Gebuehrenordnung.pdf" },
+    { titel: "Aufnahmeantrag / Mitgliedsantrag", kategorie: "Formulare & Anträge", stand: "", datei: "Aufnahmeantrag.pdf" }
+  ];
+
+  function zeichneFormular() {
+    document.getElementById('intern-passwort-input').value = internPasswort;
+    document.getElementById('intern-hinweis-input').value = internHinweis;
+
+    // 1. Termine & Archiv
+    const liste = document.getElementById('termin-liste');
+    liste.innerHTML = daten.map((t, i) => `
+      <div class="termin-box ${t.archiv ? 'im-archiv' : ''}">
+        <button class="btn btn-loeschen" onclick="loescheTermin(${i})">Termin löschen</button>
+        <strong>Eintrag #${i + 1} ${t.archiv ? '📁 (Im Archiv)' : '📅 (Unter Aktuelles)'}</strong>
+        <div class="zeile" style="margin-top: 10px;">
+          <div class="feld"><label>Datum (TT.MM.JJJJ)</label><input type="text" value="${t.datum}" oninput="daten[${i}].datum = this.value"></div>
+          <div class="feld"><label>Uhrzeit</label><input type="text" value="${t.zeit}" oninput="daten[${i}].zeit = this.value"></div>
+          <div class="feld" style="flex: 2;"><label>Veranstaltung (Titel)</label><input type="text" value="${t.titel}" oninput="daten[${i}].titel = this.value"></div>
+          <div class="feld"><label>Ort</label><input type="text" value="${t.ort}" oninput="daten[${i}].ort = this.value"></div>
+          <div class="feld">
+            <label>Anzeige-Ort auf Webseite</label>
+            <select onchange="daten[${i}].archiv = (this.value === 'ja'); zeichneFormular();">
+              <option value="nein" ${!t.archiv ? 'selected' : ''}>📅 Aktuelles & Termine</option>
+              <option value="ja" ${t.archiv ? 'selected' : ''}>📁 Im Archiv (Berichte)</option>
+            </select>
+          </div>
+        </div>
+        <div class="zeile">
+          <div class="feld">
+            <label>Unterpunkt: Einladungstext / Bericht / Details</label>
+            <textarea oninput="daten[${i}].text = this.value">${t.text}</textarea>
+          </div>
+        </div>
+        <div class="zeile">
+          <div class="feld">
+            <label>Dokumente (Ordner "dokumente")</label>
+            <div class="input-mit-knopf">
+              <input type="text" value="${t.dokumente}" oninput="daten[${i}].dokumente = this.value">
+              <input type="file" id="dok-picker-${i}" multiple accept=".pdf,.doc,.docx" style="display:none" onchange="dateienGewaehlt(${i}, 'dokumente', this.files)">
+              <button type="button" class="btn btn-datei" onclick="document.getElementById('dok-picker-${i}').click()">📄 PDF...</button>
+              <button type="button" class="btn btn-leeren" onclick="feldLeeren(${i}, 'dokumente')">✖</button>
+            </div>
+          </div>
+          <div class="feld">
+            <label>Fotos (Ordner "bilder")</label>
+            <div class="input-mit-knopf">
+              <input type="text" value="${t.bilder}" oninput="daten[${i}].bilder = this.value">
+              <input type="file" id="bild-picker-${i}" multiple accept="image/*" style="display:none" onchange="dateienGewaehlt(${i}, 'bilder', this.files)">
+              <button type="button" class="btn btn-datei" onclick="document.getElementById('bild-picker-${i}').click()">🖼️ Fotos...</button>
+              <button type="button" class="btn btn-leeren" onclick="feldLeeren(${i}, 'bilder')">✖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // 2. Clubraum
+    const clubListe = document.getElementById('clubraum-liste');
+    clubListe.innerHTML = clubraumDaten.map((c, i) => `
+      <div class="termin-box" style="background: #fffdf7; border-color: #e6d3a3;">
+        <div class="zeile" style="margin-bottom:0;">
+          <div class="feld"><label>Datum (z.B. 15.11.2026)</label><input type="text" value="${c.datum}" oninput="clubraumDaten[${i}].datum = this.value"></div>
+          <div class="feld"><label>Uhrzeit</label><input type="text" value="${c.zeit}" oninput="clubraumDaten[${i}].zeit = this.value"></div>
+          <div class="feld" style="flex:1.5;"><label>Anlass / Belegung</label><input type="text" value="${c.anlass}" oninput="clubraumDaten[${i}].anlass = this.value"></div>
+          <div class="feld"><label>Verantwortlich / Name</label><input type="text" value="${c.verantwortlich}" oninput="clubraumDaten[${i}].verantwortlich = this.value"></div>
+          <div class="feld">
+            <label>Farbe im Kalender</label>
+            <select onchange="clubraumDaten[${i}].status = this.value">
+              <option value="Privat reserviert" ${c.status === 'Privat reserviert' ? 'selected' : ''}>Rot (Privat reserviert)</option>
+              <option value="Vereinsveranstaltung" ${c.status === 'Vereinsveranstaltung' ? 'selected' : ''}>Blau (Vereinsveranstaltung)</option>
+              <option value="Gesperrt / Reinigung" ${c.status === 'Gesperrt / Reinigung' ? 'selected' : ''}>Gelb (Gesperrt / Arbeit)</option>
+            </select>
+          </div>
+          <div><button class="btn btn-loeschen" style="float:none; padding: 9px 12px;" onclick="loescheBelegung(${i})">✖</button></div>
+        </div>
+      </div>
+    `).join('');
+
+    // 3. Club-Intern Dokumente
+    const internListe = document.getElementById('intern-dok-liste');
+    internListe.innerHTML = internDokumente.map((d, i) => `
+      <div class="termin-box" style="background: #f4f8fb; border-color: #b8d0e8;">
+        <div class="zeile" style="margin-bottom:0;">
+          <div class="feld" style="flex: 1.5;">
+            <label>Bezeichnung des Dokuments</label>
+            <input type="text" value="${d.titel}" oninput="internDokumente[${i}].titel = this.value">
+          </div>
+          <div class="feld">
+            <label>Rubrik / Kategorie</label>
+            <select onchange="internDokumente[${i}].kategorie = this.value">
+              <option value="Satzung & Ordnungen" ${d.kategorie === 'Satzung & Ordnungen' ? 'selected' : ''}>Satzung & Ordnungen</option>
+              <option value="Protokolle & Beschlüsse" ${d.kategorie === 'Protokolle & Beschlüsse' ? 'selected' : ''}>Protokolle & Beschlüsse</option>
+              <option value="Formulare & Anträge" ${d.kategorie === 'Formulare & Anträge' ? 'selected' : ''}>Formulare & Anträge</option>
+              <option value="Sonstige Vereinsdokumente" ${d.kategorie === 'Sonstige Vereinsdokumente' ? 'selected' : ''}>Sonstige Vereinsdokumente</option>
+            </select>
+          </div>
+          <div class="feld" style="max-width: 140px;">
+            <label>Stand / Hinweis</label>
+            <input type="text" value="${d.stand}" oninput="internDokumente[${i}].stand = this.value">
+          </div>
+          <div class="feld" style="flex: 1.5;">
+            <label>Datei (im Ordner "dokumente")</label>
+            <div class="input-mit-knopf">
+              <input type="text" value="${d.datei}" oninput="internDokumente[${i}].datei = this.value">
+              <input type="file" id="intern-picker-${i}" accept=".pdf,.doc,.docx,.xls,.xlsx" style="display:none" onchange="internDateiGewaehlt(${i}, this.files)">
+              <button type="button" class="btn btn-datei" onclick="document.getElementById('intern-picker-${i}').click()">📄 Auswählen...</button>
+            </div>
+          </div>
+          <div><button class="btn btn-loeschen" style="float:none; padding: 9px 12px;" onclick="loescheInternDokument(${i})">✖</button></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function dateienGewaehlt(index, typ, fileList) {
+    if (!fileList || fileList.length === 0) return;
+    const neueNamen = Array.from(fileList).map(f => f.name);
+    const bisher = daten[index][typ] ? daten[index][typ].split(',').map(s => s.trim()).filter(Boolean) : [];
+    daten[index][typ] = Array.from(new Set([...bisher, ...neueNamen])).join(', ');
+    zeichneFormular();
+  }
+
+  function internDateiGewaehlt(index, fileList) {
+    if (!fileList || fileList.length === 0) return;
+    internDokumente[index].datei = fileList[0].name;
+    if (!internDokumente[index].titel || internDokumente[index].titel === "Neues Dokument") {
+      internDokumente[index].titel = fileList[0].name.replace(/\.[^/.]+\$/, "");
+    }
+    zeichneFormular();
+  }
+
+  function feldLeeren(index, typ) { daten[index][typ] = ""; zeichneFormular(); }
+  function neuerTermin() { daten.push({ datum: "", zeit: "", titel: "Neuer Termin", ort: "Clubraum", text: "", dokumente: "", bilder: "", archiv: false }); zeichneFormular(); }
+  function loescheTermin(i) { if (confirm("Termin wirklich löschen?")) { daten.splice(i, 1); zeichneFormular(); } }
+  function neueBelegung() { clubraumDaten.push({ datum: "15.11.2026", zeit: "ab 18:00 Uhr", anlass: "Reserviert", verantwortlich: "", status: "Privat reserviert" }); zeichneFormular(); }
+  function loescheBelegung(i) { if (confirm("Reservierung wirklich löschen?")) { clubraumDaten.splice(i, 1); zeichneFormular(); } }
+  function neuesInternDokument() { internDokumente.push({ titel: "Neues Dokument", kategorie: "Satzung & Ordnungen", stand: "", datei: "" }); zeichneFormular(); }
+  function loescheInternDokument(i) { if (confirm("Dokument wirklich entfernen?")) { internDokumente.splice(i, 1); zeichneFormular(); } }
+
+  async function speichereDatei() {
+    const inhalt = "const VEREINS_TERMINE = " + JSON.stringify(daten, null, 2) + ";\n\n" +
+                   "const CLUBRAUM_BELEGUNG = " + JSON.stringify(clubraumDaten, null, 2) + ";\n\n" +
+                   "const CLUB_INTERN_PASSWORT = " + JSON.stringify(internPasswort) + ";\n\n" +
+                   "const CLUB_INTERN_HINWEIS = " + JSON.stringify(internHinweis) + ";\n\n" +
+                   "const CLUB_INTERN_DOKUMENTE = " + JSON.stringify(internDokumente, null, 2) + ";";
+    if (window.showSaveFilePicker) {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'termine.js',
+          types: [{ description: 'JavaScript-Datendatei', accept: {'text/javascript': ['.js']} }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(inhalt);
+        await writable.close();
+        alert("✅ Alle Daten (inklusive Passwort 'awhsg10') wurden in termine.js gespeichert!");
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+      }
+    }
+    const blob = new Blob([inhalt], { type: "text/javascript;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "termine.js";
+    a.click();
+  }
+
+  zeichneFormular();
+</script>
+</body>
+</html>
