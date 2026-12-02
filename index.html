@@ -936,7 +936,7 @@
   <script src="archiv.js"></script>
 
   <script>
-    var GOOGLE_KALENDER_ID = "ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db@group.calendar.google.com";
+    var GOOGLE_KALENDER_ICS_URL = "https://calendar.google.com/calendar/ical/ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db%40group.calendar.google.com/private-ec85de74d1824b116a9f19cdd4ef8a4e/basic.ics";
     var googleKalenderEintraege = [];
     var googleKalenderStatus = "lade";
 
@@ -1049,26 +1049,38 @@
     }
 
     function ladeGoogleKalenderLive() {
-      var icsUrl = "https://calendar.google.com/calendar/ical/" + encodeURIComponent(GOOGLE_KALENDER_ID) + "/public/basic.ics";
-      var proxy1 = "https://corsproxy.io/?" + encodeURIComponent(icsUrl);
-      var proxy2 = "https://api.allorigins.win/raw?url=" + encodeURIComponent(icsUrl);
+      var proxies = [
+        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL),
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL),
+        "https://corsproxy.io/?" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL)
+      ];
 
-      fetch(proxy1)
-        .then(function(r) { if (!r.ok) throw new Error("Proxy 1"); return r.text(); })
-        .catch(function() { return fetch(proxy2).then(function(r) { if (!r.ok) throw new Error("Proxy 2"); return r.text(); }); })
-        .then(function(text) {
-          if (text && text.indexOf("BEGIN:VCALENDAR") !== -1) {
-            googleKalenderEintraege = parseIcsText(text);
-            googleKalenderStatus = "ok";
-          } else {
-            googleKalenderStatus = "fehler";
-          }
-          zeichneMonatsKalender();
-        })
-        .catch(function() {
+      function versucheProxy(index) {
+        if (index >= proxies.length) {
           googleKalenderStatus = "fehler";
           zeichneMonatsKalender();
-        });
+          return;
+        }
+        fetch(proxies[index])
+          .then(function(r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.text();
+          })
+          .then(function(text) {
+            if (text && text.indexOf("BEGIN:VCALENDAR") !== -1) {
+              googleKalenderEintraege = parseIcsText(text);
+              googleKalenderStatus = "ok";
+              zeichneMonatsKalender();
+            } else {
+              versucheProxy(index + 1);
+            }
+          })
+          .catch(function() {
+            versucheProxy(index + 1);
+          });
+      }
+
+      versucheProxy(0);
     }
 
     function pruefePasswort() {
@@ -1282,11 +1294,13 @@
       if (!box) return;
       var alle = alleClubraumEintraegeSammeln();
       var liveInfo = (googleKalenderStatus === "ok")
-        ? '<span style="color:#15803d; font-weight:700;">● Live-Abgleich mit Vereinskalender aktiv</span>'
-        : (googleKalenderStatus === "lade" ? '<span>⏳ Lade aktuelle Belegungen...</span>' : '');
+        ? '<span style="color:#15803d; font-weight:700;">● Live-Abgleich mit Vereinskalender aktiv (' + googleKalenderEintraege.length + ' Termine geladen)</span>'
+        : (googleKalenderStatus === "lade"
+            ? '<span>⏳ Lade aktuelle Belegungen aus Google Kalender...</span>'
+            : '<span style="color:#b45309; font-weight:700;">⚠️ Google Kalender konnte gerade nicht abgerufen werden (Proxy-Verbindung fehlgeschlagen).</span>');
 
       if (alle.length === 0) {
-        box.innerHTML = (liveInfo ? liveInfo + ' – ' : '') + 'Aktuell sind noch keine zukünftigen Belegungen eingetragen.';
+        box.innerHTML = liveInfo + '<br>Aktuell sind noch keine zukünftigen Belegungen eingetragen.';
         return;
       }
       var chips = alle.map(function(e) {
@@ -1295,7 +1309,7 @@
         return '<span class="sprung-chip" onclick="springeZuMonat(' + m + ', ' + j + ')">📅 ' + e.datumText + ': ' + e.titel + '</span>';
       }).join('');
 
-      box.innerHTML = (liveInfo ? '<div style="margin-bottom:6px;">' + liveInfo + '</div>' : '') +
+      box.innerHTML = '<div style="margin-bottom:6px;">' + liveInfo + '</div>' +
         '<strong>Eingetragene Clubraum-Belegungen (Klick springt direkt zum Monat):</strong><br>' + chips;
     }
 
