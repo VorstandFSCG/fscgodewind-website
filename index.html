@@ -420,7 +420,16 @@
     }
     .dokument-link:hover { background: var(--sky); color: white; }
 
-    /* MONATSKALENDER */
+    /* GOOGLE KALENDER EMBED */
+    .google-embed-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      background: white;
+    }
+
+    /* MONATSKALENDER (DRUCK & VEREINSTERMINE) */
     .monats-steuerung {
       display: flex;
       justify-content: space-between;
@@ -740,7 +749,14 @@
           <img src="bilder/clubraum-aussen.jpg" onerror="this.onerror=null;this.src='https://image.jimcdn.com/app/cms/image/transf/dimension=478x10000:format=jpg/path/sb61be5af070fed2f/image/id6fda6cb3d4706a0/version/1699958126/image.jpg';" alt="Clubraum FSC Godewind">
           <div class="clubraum-intro-text">
             <h3 style="margin-top: 0;">Nutzung & Reservierung unseres Clubraumes</h3>
-            <p style="margin-bottom:0;">Grün markierte Tage sind noch frei – klicke einfach auf einen freien Tag im Kalender oder nutze unten das Formular <strong>„Clubraum-Reservierung anfragen“</strong>.</p>
+            <p style="margin-bottom:0;">Im Live-Kalender siehst du alle aktuellen Reservierungen direkt aus dem Vereinskalender. Darunter kannst du freie Tage anklicken und über das Formular <strong>„Clubraum-Reservierung anfragen“</strong> anfragen.</p>
+          </div>
+        </div>
+
+        <div class="nicht-drucken">
+          <h3 style="margin-bottom: 10px;">📅 Aktueller Belegungskalender (Live-Ansicht)</h3>
+          <div class="google-embed-box">
+            <iframe src="https://calendar.google.com/calendar/embed?src=ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db%40group.calendar.google.com&ctz=Europe%2FBerlin&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&wkst=2&hl=de" style="border: 0; display: block;" width="100%" height="560" frameborder="0" scrolling="no"></iframe>
           </div>
         </div>
 
@@ -936,10 +952,6 @@
   <script src="archiv.js"></script>
 
   <script>
-    var GOOGLE_KALENDER_ICS_URL = "https://calendar.google.com/calendar/ical/ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db%40group.calendar.google.com/private-ec85de74d1824b116a9f19cdd4ef8a4e/basic.ics";
-    var googleKalenderEintraege = [];
-    var googleKalenderStatus = "lade";
-
     function bindeFormspreeFormular(formId, statusId, erfolgsText) {
       var form = document.getElementById(formId);
       var statusEl = document.getElementById(statusId);
@@ -970,117 +982,6 @@
           statusEl.textContent = "❌ Netzwerkfehler beim Senden. Bitte prüfe deine Internetverbindung.";
         });
       });
-    }
-
-    function parseIcalDatum(raw) {
-      var val = raw.split(":")[1];
-      if (!val) return null;
-      val = val.trim();
-      var y = parseInt(val.substring(0, 4), 10);
-      var m = parseInt(val.substring(4, 6), 10) - 1;
-      var d = parseInt(val.substring(6, 8), 10);
-      var hatZeit = val.indexOf("T") !== -1;
-      var uhrzeit = "";
-      if (hatZeit && val.length >= 13) {
-        var hh = val.substring(9, 11);
-        var mm = val.substring(11, 13);
-        if (val.endsWith("Z")) {
-          var utcDate = new Date(Date.UTC(y, m, d, parseInt(hh, 10), parseInt(mm, 10)));
-          y = utcDate.getFullYear();
-          m = utcDate.getMonth();
-          d = utcDate.getDate();
-          uhrzeit = pad2(utcDate.getHours()) + ":" + pad2(utcDate.getMinutes()) + " Uhr";
-        } else {
-          uhrzeit = hh + ":" + mm + " Uhr";
-        }
-      }
-      return { datum: new Date(y, m, d), hatZeit: hatZeit, uhrzeit: uhrzeit };
-    }
-
-    function parseIcsText(icsText) {
-      var entfaltet = icsText.replace(/\r?\n[ \t]/g, "");
-      var zeilen = entfaltet.split(/\r?\n/);
-      var events = [];
-      var aktuell = null;
-
-      for (var i = 0; i < zeilen.length; i++) {
-        var z = zeilen[i];
-        if (z === "BEGIN:VEVENT") {
-          aktuell = {};
-        } else if (z === "END:VEVENT" && aktuell) {
-          if (aktuell.start) {
-            var ende = aktuell.ende || aktuell.start;
-            if (!aktuell.hatZeit && ende.getTime() > aktuell.start.getTime()) {
-              ende = new Date(ende.getFullYear(), ende.getMonth(), ende.getDate() - 1);
-            }
-            var titelText = aktuell.summary || "Clubraum reserviert";
-            var kl = "eintrag-privat";
-            if (titelText.toLowerCase().indexOf("verein") !== -1) kl = "eintrag-verein";
-            if (titelText.toLowerCase().indexOf("gesperrt") !== -1 || titelText.toLowerCase().indexOf("reinigung") !== -1) kl = "eintrag-gesperrt";
-
-            var deDatum = pad2(aktuell.start.getDate()) + "." + pad2(aktuell.start.getMonth() + 1) + "." + aktuell.start.getFullYear();
-            events.push({
-              start: aktuell.start,
-              ende: ende,
-              datumText: deDatum,
-              zeit: aktuell.uhrzeit || "ganztägig",
-              titel: titelText,
-              klasse: kl
-            });
-          }
-          aktuell = null;
-        } else if (aktuell) {
-          if (z.indexOf("DTSTART") === 0) {
-            var pStart = parseIcalDatum(z);
-            if (pStart) {
-              aktuell.start = pStart.datum;
-              aktuell.hatZeit = pStart.hatZeit;
-              aktuell.uhrzeit = pStart.uhrzeit;
-            }
-          } else if (z.indexOf("DTEND") === 0) {
-            var pEnde = parseIcalDatum(z);
-            if (pEnde) aktuell.ende = pEnde.datum;
-          } else if (z.indexOf("SUMMARY:") === 0) {
-            aktuell.summary = z.substring(8).replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\n/g, " ");
-          }
-        }
-      }
-      return events;
-    }
-
-    function ladeGoogleKalenderLive() {
-      var proxies = [
-        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL),
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL),
-        "https://corsproxy.io/?" + encodeURIComponent(GOOGLE_KALENDER_ICS_URL)
-      ];
-
-      function versucheProxy(index) {
-        if (index >= proxies.length) {
-          googleKalenderStatus = "fehler";
-          zeichneMonatsKalender();
-          return;
-        }
-        fetch(proxies[index])
-          .then(function(r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text();
-          })
-          .then(function(text) {
-            if (text && text.indexOf("BEGIN:VCALENDAR") !== -1) {
-              googleKalenderEintraege = parseIcsText(text);
-              googleKalenderStatus = "ok";
-              zeichneMonatsKalender();
-            } else {
-              versucheProxy(index + 1);
-            }
-          })
-          .catch(function() {
-            versucheProxy(index + 1);
-          });
-      }
-
-      versucheProxy(0);
     }
 
     function pruefePasswort() {
@@ -1283,9 +1184,6 @@
           }
         });
       }
-      if (googleKalenderEintraege.length > 0) {
-        gesamt = gesamt.concat(googleKalenderEintraege);
-      }
       return gesamt;
     }
 
@@ -1293,14 +1191,8 @@
       var box = document.getElementById('clubraum-diagnose');
       if (!box) return;
       var alle = alleClubraumEintraegeSammeln();
-      var liveInfo = (googleKalenderStatus === "ok")
-        ? '<span style="color:#15803d; font-weight:700;">● Live-Abgleich mit Vereinskalender aktiv (' + googleKalenderEintraege.length + ' Termine geladen)</span>'
-        : (googleKalenderStatus === "lade"
-            ? '<span>⏳ Lade aktuelle Belegungen aus Google Kalender...</span>'
-            : '<span style="color:#b45309; font-weight:700;">⚠️ Google Kalender konnte gerade nicht abgerufen werden (Proxy-Verbindung fehlgeschlagen).</span>');
-
       if (alle.length === 0) {
-        box.innerHTML = liveInfo + '<br>Aktuell sind noch keine zukünftigen Belegungen eingetragen.';
+        box.innerHTML = '<strong>Monatsübersicht & Druckansicht:</strong> Unten kannst du freie Tage anklicken oder ein Monatsblatt im DIN-A4-Format ausdrucken.';
         return;
       }
       var chips = alle.map(function(e) {
@@ -1309,8 +1201,7 @@
         return '<span class="sprung-chip" onclick="springeZuMonat(' + m + ', ' + j + ')">📅 ' + e.datumText + ': ' + e.titel + '</span>';
       }).join('');
 
-      box.innerHTML = '<div style="margin-bottom:6px;">' + liveInfo + '</div>' +
-        '<strong>Eingetragene Clubraum-Belegungen (Klick springt direkt zum Monat):</strong><br>' + chips;
+      box.innerHTML = '<strong>Feste Vereinstermine im Clubraum (Klick springt direkt zum Monat):</strong><br>' + chips;
     }
 
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -1416,7 +1307,6 @@
       baueJahrestermineUndArchivAuf();
       zeichneMonatsKalender();
       baueInternDokumenteAuf();
-      ladeGoogleKalenderLive();
     });
   </script>
 </body>
