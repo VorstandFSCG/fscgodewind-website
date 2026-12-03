@@ -138,6 +138,16 @@ const VEREINS_TERMINE = [
     "dokumente": "",
     "bilder": "",
     "videos": ""
+  },
+  {
+    "datum": "02.01.2027",
+    "zeit": "8.00",
+    "titel": "aDaw",
+    "ort": "asfsdf",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
