@@ -1,1 +1,462 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FSC Godewind – Termine & Berichte verwalten</title>
+  <link rel="shortcut icon" href="bilder/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-box { max-width: 960px; margin: 30px auto; background: white; border-radius: 14px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .admin-feld label { display: block; font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 5px; }
+    .admin-feld input, .admin-feld textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .admin-feld textarea { min-height: 110px; resize: vertical; }
+    .admin-termin-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--border); border-left: 5px solid var(--sky); border-radius: 10px; margin-bottom: 10px; background: #f8fafc; flex-wrap: wrap; gap: 10px; }
+    .badge-info { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+    .btn-klein { padding: 7px 12px; font-size: 13px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+    .btn-bearbeiten { background: var(--sky); color: white; }
+    .btn-loeschen { background: #fee2e2; color: #991b1b; }
+    .status-banner { display: none; padding: 14px 18px; border-radius: 10px; margin: 16px 0; font-weight: 600; font-size: 14px; }
+    .status-banner.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-banner.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .status-banner.info { display: block; background: var(--sky-light); color: var(--navy); border: 1px solid #7dd3fc; }
+  </style>
+</head>
+<body>
 
+  <nav>
+    <div class="nav-inner">
+      <div class="brand" onclick="window.location.href='index.html'">
+        <span class="badge">FSCG</span>
+        <span>FSC Godewind – Redaktion</span>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="nav-btn" onclick="window.location.href='index.html'">← Zurück zur Website</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div id="admin-login" class="admin-box" style="max-width: 480px;">
+      <h2>🔐 Redaktions-Zugang</h2>
+      <p style="font-size: 14px; color: #475569;">Hier können Vorstandsmitglieder ohne Programmierkenntnisse Vereinstermine anlegen sowie Berichte, Fotos und PDFs ergänzen. Website und EasyVerein-Kalender werden automatisch aktualisiert.</p>
+
+      <div class="admin-feld" style="margin-bottom: 14px;">
+        <label>GitHub-Nutzername (Inhaber des Repositories) *</label>
+        <input type="text" id="gh-owner" value="VorstandFSCG">
+      </div>
+      <div class="admin-feld" style="margin-bottom: 14px;">
+        <label>Repository-Name *</label>
+        <input type="text" id="gh-repo" value="fscgodewind-website">
+      </div>
+      <div class="admin-feld" style="margin-bottom: 18px;">
+        <label>GitHub-Zugriffsschlüssel (Token) *</label>
+        <input type="password" id="gh-token" placeholder="ghp_...">
+      </div>
+
+      <button type="button" class="button" style="width: 100%; padding: 12px; font-size: 15px;" onclick="verbindeMitGitHub()">🔓 Anmelden & Termine laden</button>
+      <div id="login-status" class="status-banner"></div>
+    </div>
+
+    <div id="admin-panel" class="admin-box" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;">
+        <div>
+          <h2 style="margin: 0;">📅 Vereinstermine & Berichte pflegen</h2>
+          <span style="font-size: 13px; color: var(--muted);">Änderungen aktualisieren automatisch die Website (<code>termine.js</code>) und EasyVerein (<code>termine.ics</code>).</span>
+        </div>
+        <button type="button" class="button" style="background: #64748b;" onclick="abmelden()">Abmelden</button>
+      </div>
+
+      <div id="global-status" class="status-banner"></div>
+
+      <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 28px;">
+        <h3 id="form-ueberschrift" style="margin-top: 0;">➕ Neuen Termin anlegen</h3>
+        <input type="hidden" id="edit-index" value="-1">
+
+        <div class="admin-grid">
+          <div class="admin-feld">
+            <label>Datum (TT.MM.JJJJ oder Zeitraum) *</label>
+            <input type="text" id="f-datum" placeholder="z. B. 15.10.2027 oder 02.07.–04.07.2027">
+          </div>
+          <div class="admin-feld">
+            <label>Uhrzeit</label>
+            <input type="text" id="f-zeit" placeholder="z. B. 19:00 Uhr oder Uhrzeit folgt">
+          </div>
+          <div class="admin-feld">
+            <label>Veranstaltung / Titel *</label>
+            <input type="text" id="f-titel" placeholder="z. B. Stammtisch Nr. 1">
+          </div>
+          <div class="admin-feld">
+            <label>Ort *</label>
+            <input type="text" id="f-ort" placeholder="z. B. Clubraum Wustrow">
+          </div>
+        </div>
+
+        <div class="admin-feld" style="margin-bottom: 14px;">
+          <label>Einladungstext oder Nachbericht (optional)</label>
+          <textarea id="f-text" placeholder="Hier Ankündigungstext oder nach der Veranstaltung den Bericht eintragen..."></textarea>
+        </div>
+
+        <div class="admin-grid">
+          <div class="admin-feld">
+            <label>📎 PDF-Dokumente hochladen (Einladung, Protokoll)</label>
+            <input type="file" id="upload-pdfs" accept=".pdf,.doc,.docx" multiple>
+            <input type="text" id="f-dokumente" style="margin-top: 6px; background: #f1f5f9;" placeholder="Dateinamen (werden automatisch ausgefüllt)">
+          </div>
+          <div class="admin-feld">
+            <label>🖼️ Fotos hochladen (für Galerie)</label>
+            <input type="file" id="upload-bilder" accept="image/*" multiple>
+            <input type="text" id="f-bilder" style="margin-top: 6px; background: #f1f5f9;" placeholder="Bildnamen (werden automatisch ausgefüllt)">
+          </div>
+        </div>
+
+        <div class="admin-feld" style="margin-bottom: 18px;">
+          <label>🎬 YouTube-Video-Link (optional, Format: Link|Beschreibung)</label>
+          <input type="text" id="f-videos" placeholder="z. B. https://youtu.be/xyz123|Rückblick auf die Regatta">
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="button" style="background: #16a34a; padding: 12px 22px; font-size: 15px;" onclick="terminSpeichernUndVeroeffentlichen()">💾 Speichern & Veröffentlichen</button>
+          <button type="button" id="btn-abbrechen" class="button" style="background: #64748b; display: none;" onclick="formularZuruecksetzen()">Abbrechen</button>
+        </div>
+      </div>
+
+      <h3>Vorhandene Termine auf der Website</h3>
+      <div id="admin-termin-liste"></div>
+    </div>
+  </div>
+
+  <script>
+    var ghConfig = { owner: '', repo: '', token: '' };
+    var termineListe = [];
+    var restlicherJsCode = '';
+    var aktuelleTermineSha = '';
+    var aktuelleIcsSha = '';
+
+    function zeigeStatus(elId, typ, text) {
+      var el = document.getElementById(elId);
+      el.className = 'status-banner ' + typ;
+      el.textContent = text;
+    }
+
+    function utf8ToBase64(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      var bin = atob(b64.replace(/\s/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function arrayBufferToBase64(buffer) {
+      var bytes = new Uint8Array(buffer);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function ghApi(pfad, methode, bodyObj) {
+      var url = 'https://api.github.com/repos/' + ghConfig.owner + '/' + ghConfig.repo + '/contents/' + pfad + (methode ? '' : '?t=' + Date.now());
+      var opts = {
+        method: methode || 'GET',
+        headers: {
+          'Authorization': 'token ' + ghConfig.token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        }
+      };
+      if (bodyObj) opts.body = JSON.stringify(bodyObj);
+      var res = await fetch(url, opts);
+      if (!res.ok && res.status !== 404) {
+        var err = await res.json().catch(function() { return {}; });
+        throw new Error(err.message || ('GitHub-Fehler ' + res.status));
+      }
+      return res.status === 404 ? null : await res.json();
+    }
+
+    function leseTermineJsSicher(inhalt) {
+      var geleseneTermine = (new Function(inhalt + '\nreturn typeof VEREINS_TERMINE !== "undefined" ? VEREINS_TERMINE : [];'))();
+      var startRest = inhalt.indexOf('const CLUB_INTERN_PASSWORT');
+      var rest = startRest !== -1 ? inhalt.slice(startRest).trim() : '';
+      return { termine: geleseneTermine, rest: rest };
+    }
+
+    async function verbindeMitGitHub() {
+      ghConfig.owner = document.getElementById('gh-owner').value.trim();
+      ghConfig.repo = document.getElementById('gh-repo').value.trim();
+      ghConfig.token = document.getElementById('gh-token').value.trim();
+
+      if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+        zeigeStatus('login-status', 'err', 'Bitte alle drei Felder ausfüllen.');
+        return;
+      }
+
+      zeigeStatus('login-status', 'info', 'Verbinde mit GitHub und lade Termine...');
+
+      try {
+        var datei = await ghApi('termine.js');
+        if (!datei) throw new Error('Datei termine.js wurde im Repository nicht gefunden.');
+
+        aktuelleTermineSha = datei.sha;
+        var inhalt = base64ToUtf8(datei.content);
+        var geparst = leseTermineJsSicher(inhalt);
+
+        termineListe = geparst.termine;
+        restlicherJsCode = geparst.rest;
+
+        var icsDatei = await ghApi('termine.ics');
+        aktuelleIcsSha = icsDatei ? icsDatei.sha : '';
+
+        try {
+          localStorage.setItem('fscg_gh_owner', ghConfig.owner);
+          localStorage.setItem('fscg_gh_repo', ghConfig.repo);
+          sessionStorage.setItem('fscg_gh_token', ghConfig.token);
+        } catch(e) {}
+
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        zeichneTerminListe();
+      } catch (e) {
+        zeigeStatus('login-status', 'err', '❌ Anmeldung fehlgeschlagen: ' + e.message);
+      }
+    }
+
+    function abmelden() {
+      try { sessionStorage.removeItem('fscg_gh_token'); } catch(e) {}
+      location.reload();
+    }
+
+    function zeichneTerminListe() {
+      var container = document.getElementById('admin-termin-liste');
+      if (termineListe.length === 0) {
+        container.innerHTML = '<p>Noch keine Termine vorhanden.</p>';
+        return;
+      }
+      container.innerHTML = termineListe.map(function(t, i) {
+        var hatBericht = (t.text && t.text.trim()) || (t.bilder && t.bilder.trim()) || (t.dokumente && t.dokumente.trim());
+        return '<div class="admin-termin-item">' +
+          '<div><strong>' + t.datum + (t.zeit ? ' | ' + t.zeit : '') + '</strong> – ' + t.titel + ' <span style="color:#64748b;">(' + t.ort + ')</span>' +
+          (hatBericht ? '<span class="badge-info">Bericht / Dateien hinterlegt</span>' : '') +
+          '</div>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<button type="button" class="btn-klein btn-bearbeiten" onclick="terminBearbeiten(' + i + ')">✏️ Bearbeiten / Bericht ergänzen</button>' +
+            '<button type="button" class="btn-klein btn-loeschen" onclick="terminLoeschen(' + i + ')">🗑️ Löschen</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function terminBearbeiten(index) {
+      var t = termineListe[index];
+      document.getElementById('edit-index').value = index;
+      document.getElementById('form-ueberschrift').textContent = '✏️ Termin bearbeiten / Bericht ergänzen';
+      document.getElementById('f-datum').value = t.datum || '';
+      document.getElementById('f-zeit').value = t.zeit || '';
+      document.getElementById('f-titel').value = t.titel || '';
+      document.getElementById('f-ort').value = t.ort || '';
+      document.getElementById('f-text').value = t.text || '';
+      document.getElementById('f-dokumente').value = t.dokumente || '';
+      document.getElementById('f-bilder').value = t.bilder || '';
+      document.getElementById('f-videos').value = t.videos || '';
+      document.getElementById('btn-abbrechen').style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formularZuruecksetzen() {
+      document.getElementById('edit-index').value = '-1';
+      document.getElementById('form-ueberschrift').textContent = '➕ Neuen Termin anlegen';
+      ['f-datum', 'f-zeit', 'f-titel', 'f-ort', 'f-text', 'f-dokumente', 'f-bilder', 'f-videos', 'upload-pdfs', 'upload-bilder'].forEach(function(id) {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('btn-abbrechen').style.display = 'none';
+    }
+
+    async function ladeDateienHoch(inputId, zielOrdner) {
+      var input = document.getElementById(inputId);
+      var hochgeladeneNamen = [];
+      if (!input.files || input.files.length === 0) return hochgeladeneNamen;
+
+      for (var i = 0; i < input.files.length; i++) {
+        var file = input.files[i];
+        var saubererName = file.name.replace(/\s+/g, '_');
+        var pfad = zielOrdner + '/' + saubererName;
+        var buffer = await file.arrayBuffer();
+        var b64 = arrayBufferToBase64(buffer);
+
+        var existierend = await ghApi(pfad);
+        var payload = { message: 'Upload: ' + saubererName, content: b64 };
+        if (existierend && existierend.sha) payload.sha = existierend.sha;
+
+        await ghApi(pfad, 'PUT', payload);
+        hochgeladeneNamen.push(saubererName);
+      }
+      return hochgeladeneNamen;
+    }
+
+    function erzeugeIcsInhalt(liste) {
+      var zeilen = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//FSC Godewind Wustrow//Vereinstermine//DE',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:FSC Godewind Vereinstermine',
+        'X-WR-TIMEZONE:Europe/Berlin'
+      ];
+
+      liste.forEach(function(t, idx) {
+        var daten = (t.datum || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/g);
+        if (!daten || daten.length === 0) return;
+
+        function zuIsoDatum(str) {
+          var p = str.split('.');
+          return p[2] + p[1].padStart(2, '0') + p[0].padStart(2, '0');
+        }
+
+        var startTag = zuIsoDatum(daten[0]);
+        var zeitMatch = (t.zeit || '').match(/(\d{1,2})[:.](\d{2})/);
+
+        zeilen.push('BEGIN:VEVENT');
+        zeilen.push('UID:fscg-' + startTag + '-' + idx + '@fscgodewind-wustrow.de');
+        zeilen.push('DTSTAMP:20261203T080000Z');
+
+        if (zeitMatch && daten.length === 1) {
+          var std = zeitMatch[1].padStart(2, '0');
+          var min = zeitMatch[2];
+          var endStd = String(Math.min(23, parseInt(std, 10) + 3)).padStart(2, '0');
+          zeilen.push('DTSTART;TZID=Europe/Berlin:' + startTag + 'T' + std + min + '00');
+          zeilen.push('DTEND;TZID=Europe/Berlin:' + startTag + 'T' + endStd + min + '00');
+        } else {
+          var endDatumObj;
+          if (daten.length > 1) {
+            var pEnd = daten[daten.length - 1].split('.');
+            endDatumObj = new Date(Date.UTC(parseInt(pEnd[2], 10), parseInt(pEnd[1], 10) - 1, parseInt(pEnd[0], 10) + 1));
+          } else {
+            var pStart = daten[0].split('.');
+            endDatumObj = new Date(Date.UTC(parseInt(pStart[2], 10), parseInt(pStart[1], 10) - 1, parseInt(pStart[0], 10) + 1));
+          }
+          var endTag = endDatumObj.getUTCFullYear() +
+            String(endDatumObj.getUTCMonth() + 1).padStart(2, '0') +
+            String(endDatumObj.getUTCDate()).padStart(2, '0');
+          zeilen.push('DTSTART;VALUE=DATE:' + startTag);
+          zeilen.push('DTEND;VALUE=DATE:' + endTag);
+        }
+
+        zeilen.push('SUMMARY:' + (t.titel || '').replace(/\n/g, ' '));
+        if (t.ort) zeilen.push('LOCATION:' + t.ort.replace(/\n/g, ' '));
+        if (t.text) zeilen.push('DESCRIPTION:' + t.text.replace(/\n/g, '\\n'));
+        zeilen.push('END:VEVENT');
+      });
+
+      zeilen.push('END:VCALENDAR');
+      return zeilen.join('\r\n');
+    }
+
+    async function speichereAllesAufGitHub(commitNachricht) {
+      var aktuellesJs = await ghApi('termine.js');
+      if (aktuellesJs && aktuellesJs.sha) aktuelleTermineSha = aktuellesJs.sha;
+
+      var neuerJsInhalt = 'const VEREINS_TERMINE = ' + JSON.stringify(termineListe, null, 2) + ';\n\n' + restlicherJsCode + '\n';
+      var resJs = await ghApi('termine.js', 'PUT', {
+        message: commitNachricht,
+        content: utf8ToBase64(neuerJsInhalt),
+        sha: aktuelleTermineSha
+      });
+      aktuelleTermineSha = resJs.content.sha;
+
+      var aktuellesIcs = await ghApi('termine.ics');
+      if (aktuellesIcs && aktuellesIcs.sha) aktuelleIcsSha = aktuellesIcs.sha;
+
+      var neuerIcsInhalt = erzeugeIcsInhalt(termineListe);
+      var icsPayload = {
+        message: 'Kalender-Feed für EasyVerein aktualisiert',
+        content: utf8ToBase64(neuerIcsInhalt)
+      };
+      if (aktuelleIcsSha) icsPayload.sha = aktuelleIcsSha;
+      var resIcs = await ghApi('termine.ics', 'PUT', icsPayload);
+      aktuelleIcsSha = resIcs.content.sha;
+    }
+
+    async function terminSpeichernUndVeroeffentlichen() {
+      var datum = document.getElementById('f-datum').value.trim();
+      var titel = document.getElementById('f-titel').value.trim();
+      var ort = document.getElementById('f-ort').value.trim();
+
+      if (!datum || !titel || !ort) {
+        zeigeStatus('global-status', 'err', 'Bitte mindestens Datum, Veranstaltung/Titel und Ort ausfüllen.');
+        return;
+      }
+
+      zeigeStatus('global-status', 'info', '⏳ Dateien werden hochgeladen und Website sowie EasyVerein-Kalender aktualisiert...');
+
+      try {
+        var neuePdfs = await ladeDateienHoch('upload-pdfs', 'dokumente');
+        var neueBilder = await ladeDateienHoch('upload-bilder', 'bilder');
+
+        var altDoks = document.getElementById('f-dokumente').value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+        var altBilder = document.getElementById('f-bilder').value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+
+        var eintrag = {
+          datum: datum,
+          zeit: document.getElementById('f-zeit').value.trim(),
+          titel: titel,
+          ort: ort,
+          text: document.getElementById('f-text').value.trim(),
+          dokumente: altDoks.concat(neuePdfs).join(', '),
+          bilder: altBilder.concat(neueBilder).join(', '),
+          videos: document.getElementById('f-videos').value.trim()
+        };
+
+        var idx = parseInt(document.getElementById('edit-index').value, 10);
+        if (idx >= 0) {
+          termineListe[idx] = eintrag;
+        } else {
+          termineListe.push(eintrag);
+        }
+
+        await speichereAllesAufGitHub('Termin aktualisiert: ' + titel);
+        formularZuruecksetzen();
+        zeichneTerminListe();
+        zeigeStatus('global-status', 'ok', '✅ Gespeichert! Der Termin ist in ca. 30 Sekunden auf der Website sichtbar und steht für EasyVerein bereit.');
+      } catch (e) {
+        zeigeStatus('global-status', 'err', '❌ Fehler beim Speichern: ' + e.message);
+      }
+    }
+
+    async function terminLoeschen(index) {
+      var t = termineListe[index];
+      if (!confirm('Soll der Termin „' + t.titel + ' (' + t.datum + ')“ wirklich gelöscht werden?')) return;
+
+      zeigeStatus('global-status', 'info', '⏳ Termin wird gelöscht...');
+      try {
+        termineListe.splice(index, 1);
+        await speichereAllesAufGitHub('Termin gelöscht: ' + t.titel);
+        zeichneTerminListe();
+        zeigeStatus('global-status', 'ok', '✅ Termin wurde erfolgreich entfernt.');
+      } catch (e) {
+        zeigeStatus('global-status', 'err', '❌ Fehler beim Löschen: ' + e.message);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        var savedOwner = localStorage.getItem('fscg_gh_owner');
+        var savedRepo = localStorage.getItem('fscg_gh_repo');
+        var savedToken = sessionStorage.getItem('fscg_gh_token');
+        if (savedOwner) document.getElementById('gh-owner').value = savedOwner;
+        if (savedRepo) document.getElementById('gh-repo').value = savedRepo;
+        if (savedToken) {
+          document.getElementById('gh-token').value = savedToken;
+          verbindeMitGitHub();
+        }
+      } catch(e) {}
+    });
+  </script>
+</body>
+</html>
