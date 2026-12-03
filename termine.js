@@ -37,6 +37,16 @@ const VEREINS_TERMINE = [
     "dokumente": "",
     "bilder": "",
     "videos": ""
+  },
+  {
+    "datum": "06.12.2026",
+    "zeit": "22.00",
+    "titel": "uhohl",
+    "ort": "test",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
