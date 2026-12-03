@@ -12,6 +12,7 @@ DTSTART;VALUE=DATE:20231209
 DTEND;VALUE=DATE:20231210
 SUMMARY:adeaf
 LOCATION:sdfdf
+DESCRIPTION:Hallo , ich teste hier gerade die funktionalitäten des managements unserer neuen website. Also hier steht manches, das wieder gelöscht werden wird. website
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20261209-1@fscgodewind-wustrow.de
