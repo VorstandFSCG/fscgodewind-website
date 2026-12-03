@@ -27,6 +27,16 @@ const VEREINS_TERMINE = [
     "dokumente": "",
     "bilder": "",
     "videos": ""
+  },
+  {
+    "datum": "6.12.2026",
+    "zeit": "12.00",
+    "titel": "asdfgg",
+    "ort": "ort",
+    "text": "ySCsdfd",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
