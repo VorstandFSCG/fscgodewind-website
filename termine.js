@@ -17,51 +17,16 @@ const VEREINS_TERMINE = [
     "dokumente": "FSC_Godewind_Abschlag_Pacht_2026.pdf",
     "bilder": "IMG_20240523_201645.JPG",
     "videos": "https://youtu.be/pEyOpXFgPpk?si=mRp_9-u8rNDBKo02"
-  }
-];
-
-const CLUBRAUM_BELEGUNG = [
-  {
-    "datum": "18.01.2027",
-    "zeit": "ganztägig",
-    "anlass": "Privatveranstaltung",
-    "verantwortlich": "M. Kraeft",
-    "status": "Privat reserviert"
   },
   {
-    "datum": "8.05.2027",
-    "zeit": "ganztägig",
-    "anlass": "Private Feier",
-    "verantwortlich": "M. Kraeft",
-    "status": "Privat reserviert"
-  },
-  {
-    "datum": "05.06.2027",
-    "zeit": "ganztägig",
-    "anlass": "Private Feier",
-    "verantwortlich": "Silvana Kieckbusch",
-    "status": "Privat reserviert"
-  },
-  {
-    "datum": "11.06.2027",
-    "zeit": "ganztägig",
-    "anlass": "Private Feier",
-    "verantwortlich": "Silvia Dabels",
-    "status": "Privat reserviert"
-  },
-  {
-    "datum": "19.06.2027",
-    "zeit": "ganztägig",
-    "anlass": "Anangeln",
-    "verantwortlich": "M. Kraeft",
-    "status": "Vereinsveranstaltung"
-  },
-  {
-    "datum": "18.09.2027",
-    "zeit": "ganztägig",
-    "anlass": "Abangeln",
-    "verantwortlich": "M. Kraeft",
-    "status": "Vereinsveranstaltung"
+    "datum": "4.12.2026",
+    "zeit": "19.00",
+    "titel": "test",
+    "ort": "clu",
+    "text": "ASFFefew",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
