@@ -70,7 +70,7 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;">
         <div>
           <h2 style="margin: 0;">📅 Vereinstermine & Berichte pflegen</h2>
-          <span style="font-size: 13px; color: var(--muted);">Änderungen aktualisieren automatisch die Website (<code>termine.js</code>) und EasyVerein (<code>termine.ics</code>).</span>
+          <span style="font-size: 13px; color: var(--muted);">Termine werden automatisch chronologisch sortiert und aktualisieren Website (<code>termine.js</code>) sowie EasyVerein (<code>termine.ics</code>).</span>
         </div>
         <button type="button" class="button" style="background: #64748b;" onclick="abmelden()">Abmelden & Schlüssel löschen</button>
       </div>
@@ -168,6 +168,33 @@
       return btoa(bin);
     }
 
+    function datumSortierWert(datumStr) {
+      var s = (datumStr || '').trim();
+      var m = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (m) {
+        return parseInt(m[3], 10) * 10000 + parseInt(m[2], 10) * 100 + parseInt(m[1], 10);
+      }
+      var monate = {
+        januar: 1, februar: 2, maerz: 3, märz: 3, april: 4, mai: 5, juni: 6,
+        juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12
+      };
+      var jahrMatch = s.match(/(\d{4})/);
+      var jahr = jahrMatch ? parseInt(jahrMatch[1], 10) : 9999;
+      var lower = s.toLowerCase();
+      for (var name in monate) {
+        if (lower.indexOf(name) !== -1) {
+          return jahr * 10000 + monate[name] * 100 + 28;
+        }
+      }
+      return jahr * 10000 + 9999;
+    }
+
+    function sortiereTermineChronologisch() {
+      termineListe.sort(function(a, b) {
+        return datumSortierWert(a.datum) - datumSortierWert(b.datum);
+      });
+    }
+
     async function ghApi(pfad, methode, bodyObj) {
       var url = 'https://api.github.com/repos/' + ghConfig.owner + '/' + ghConfig.repo + '/contents/' + pfad + (methode ? '' : '?t=' + Date.now());
       var opts = {
@@ -237,10 +264,6 @@
         document.getElementById('admin-panel').style.display = 'block';
         zeichneTerminListe();
       } catch (e) {
-        try {
-          localStorage.removeItem('fscg_gh_token');
-          sessionStorage.removeItem('fscg_gh_token');
-        } catch(err) {}
         zeigeStatus('login-status', 'err', '❌ Anmeldung fehlgeschlagen: ' + e.message);
       }
     }
@@ -380,6 +403,8 @@
     }
 
     async function speichereAllesAufGitHub(commitNachricht) {
+      sortiereTermineChronologisch();
+
       var aktuellesJs = await ghApi('termine.js');
       if (aktuellesJs && aktuellesJs.sha) aktuelleTermineSha = aktuellesJs.sha;
 
@@ -444,7 +469,7 @@
         await speichereAllesAufGitHub('Termin aktualisiert: ' + titel);
         formularZuruecksetzen();
         zeichneTerminListe();
-        zeigeStatus('global-status', 'ok', '✅ Gespeichert! Der Termin ist in ca. 30 Sekunden auf der Website sichtbar und steht für EasyVerein bereit.');
+        zeigeStatus('global-status', 'ok', '✅ Gespeichert & chronologisch sortiert! Der Termin ist in ca. 30 Sekunden auf der Website sichtbar und steht für EasyVerein bereit.');
       } catch (e) {
         zeigeStatus('global-status', 'err', '❌ Fehler beim Speichern: ' + e.message);
       }
