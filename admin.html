@@ -12,8 +12,13 @@
     .admin-feld label { display: block; font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 5px; }
     .admin-feld input[type="text"], .admin-feld input[type="password"], .admin-feld textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
     .admin-feld textarea { min-height: 110px; resize: vertical; }
+    .token-zeile { display: flex; gap: 8px; align-items: center; }
+    .token-zeile input { flex: 1; }
     .merken-zeile { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 13px; color: #334155; cursor: pointer; }
     .merken-zeile input { width: 16px; height: 16px; cursor: pointer; }
+    .lesezeichen-box { background: #fefce8; border: 1px solid #fde047; border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: #713f12; }
+    .lesezeichen-zeile { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .lesezeichen-zeile input { flex: 1; min-width: 220px; padding: 7px 10px; border: 1px solid #eab308; border-radius: 6px; background: white; font-size: 12px; color: #334155; }
     .admin-termin-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid var(--border); border-left: 5px solid var(--sky); border-radius: 10px; margin-bottom: 10px; background: #f8fafc; flex-wrap: wrap; gap: 10px; }
     .badge-info { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
     .btn-klein { padding: 7px 12px; font-size: 13px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
@@ -40,7 +45,7 @@
   </nav>
 
   <div class="container">
-    <form id="admin-login" class="admin-box" style="max-width: 480px;" onsubmit="event.preventDefault(); verbindeMitGitHub();">
+    <form id="admin-login" class="admin-box" style="max-width: 500px;" onsubmit="event.preventDefault(); verbindeMitGitHub();">
       <h2>🔐 Redaktions-Zugang</h2>
       <p style="font-size: 14px; color: #475569;">Hier können Vorstandsmitglieder ohne Programmierkenntnisse Vereinstermine anlegen sowie Berichte, Fotos und PDFs ergänzen. Website und EasyVerein-Kalender werden automatisch aktualisiert.</p>
 
@@ -54,12 +59,15 @@
       </div>
       <div class="admin-feld" style="margin-bottom: 12px;">
         <label for="gh-token">GitHub-Zugriffsschlüssel (Token) *</label>
-        <input type="password" id="gh-token" name="password" autocomplete="current-password" placeholder="ghp_...">
+        <div class="token-zeile">
+          <input type="password" id="gh-token" name="password" autocomplete="current-password" placeholder="ghp_...">
+          <button type="button" class="btn-klein" style="background:#e2e8f0; color:#1e293b; padding:10px 12px;" onclick="toggleTokenSichtbarkeit()">👁️</button>
+        </div>
       </div>
 
       <label class="merken-zeile">
         <input type="checkbox" id="gh-merken" checked>
-        <span>Zugang auf diesem Gerät dauerhaft speichern (nicht an öffentlichen PCs nutzen)</span>
+        <span>Zugang auf diesem Gerät dauerhaft speichern</span>
       </label>
 
       <button type="submit" class="button" style="width: 100%; padding: 12px; font-size: 15px;">🔓 Anmelden & Termine laden</button>
@@ -67,12 +75,21 @@
     </form>
 
     <div id="admin-panel" class="admin-box" style="display: none;">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;">
         <div>
           <h2 style="margin: 0;">📅 Vereinstermine & Berichte pflegen</h2>
-          <span style="font-size: 13px; color: var(--muted);">Termine werden automatisch chronologisch sortiert und aktualisieren Website (<code>termine.js</code>) sowie EasyVerein (<code>termine.ics</code>).</span>
+          <span style="font-size: 13px; color: var(--muted);">Termine werden automatisch chronologisch sortiert und aktualisieren Website (<code>termine.js</code>) und EasyVerein (<code>termine.ics</code>).</span>
         </div>
         <button type="button" class="button" style="background: #64748b;" onclick="abmelden()">Abmelden & Schlüssel löschen</button>
+      </div>
+
+      <div class="lesezeichen-box">
+        <strong>🔖 Ein-Klick-Lesezeichen (falls dein Browser das Passwort nicht merkt):</strong>
+        Kopiere diesen persönlichen Direkt-Link und speichere ihn als Lesezeichen/Favorit im Browser – damit meldest du dich künftig mit einem Klick ohne erneute Schlüssel-Eingabe an:
+        <div class="lesezeichen-zeile">
+          <input type="text" id="magic-link-feld" readonly onclick="this.select()">
+          <button type="button" class="btn-klein" style="background:#ca8a04; color:white;" onclick="kopiereMagicLink()">📋 Link kopieren</button>
+        </div>
       </div>
 
       <div id="global-status" class="status-banner"></div>
@@ -140,6 +157,19 @@
     var restlicherJsCode = '';
     var aktuelleTermineSha = '';
     var aktuelleIcsSha = '';
+
+    function toggleTokenSichtbarkeit() {
+      var feld = document.getElementById('gh-token');
+      feld.type = (feld.type === 'password') ? 'text' : 'password';
+    }
+
+    function kopiereMagicLink() {
+      var feld = document.getElementById('magic-link-feld');
+      feld.select();
+      navigator.clipboard.writeText(feld.value).then(function() {
+        zeigeStatus('global-status', 'ok', '✅ Direkt-Link kopiert! Du kannst ihn jetzt als Lesezeichen im Browser speichern.');
+      });
+    }
 
     function zeigeStatus(elId, typ, text) {
       var el = document.getElementById(elId);
@@ -253,12 +283,15 @@
           localStorage.setItem('fscg_gh_repo', ghConfig.repo);
           if (dauerhaftMerken) {
             localStorage.setItem('fscg_gh_token', ghConfig.token);
-            sessionStorage.removeItem('fscg_gh_token');
+            sessionStorage.setItem('fscg_gh_token', ghConfig.token);
           } else {
             sessionStorage.setItem('fscg_gh_token', ghConfig.token);
             localStorage.removeItem('fscg_gh_token');
           }
         } catch(e) {}
+
+        var basisUrl = window.location.origin + window.location.pathname;
+        document.getElementById('magic-link-feld').value = basisUrl + '#token=' + encodeURIComponent(ghConfig.token);
 
         document.getElementById('admin-login').style.display = 'none';
         document.getElementById('admin-panel').style.display = 'block';
@@ -273,7 +306,7 @@
         localStorage.removeItem('fscg_gh_token');
         sessionStorage.removeItem('fscg_gh_token');
       } catch(e) {}
-      location.reload();
+      window.location.href = window.location.origin + window.location.pathname;
     }
 
     function zeichneTerminListe() {
@@ -491,17 +524,27 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      var hashToken = '';
+      if (window.location.hash && window.location.hash.indexOf('token=') !== -1) {
+        hashToken = decodeURIComponent(window.location.hash.split('token=')[1].split('&')[0]);
+      }
+
       try {
         var savedOwner = localStorage.getItem('fscg_gh_owner');
         var savedRepo = localStorage.getItem('fscg_gh_repo');
-        var savedToken = localStorage.getItem('fscg_gh_token') || sessionStorage.getItem('fscg_gh_token');
+        var savedToken = hashToken || localStorage.getItem('fscg_gh_token') || sessionStorage.getItem('fscg_gh_token');
         if (savedOwner) document.getElementById('gh-owner').value = savedOwner;
         if (savedRepo) document.getElementById('gh-repo').value = savedRepo;
         if (savedToken) {
           document.getElementById('gh-token').value = savedToken;
           verbindeMitGitHub();
         }
-      } catch(e) {}
+      } catch(e) {
+        if (hashToken) {
+          document.getElementById('gh-token').value = hashToken;
+          verbindeMitGitHub();
+        }
+      }
     });
   </script>
 </body>
