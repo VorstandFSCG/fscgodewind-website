@@ -4,9 +4,9 @@ const VEREINS_TERMINE = [
     "zeit": "23 Uhr",
     "titel": "adeaf",
     "ort": "sdfdf",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
+    "text": "Hallo , ich teste hier gerade die funktionalitäten des managements unserer neuen website. Also hier steht manches, das wieder gelöscht werden wird. website",
+    "dokumente": "testdatei, Angebot_Haustür_Daku.pdf",
+    "bilder": "testbild, IMG_1225.jpg.jpg",
     "videos": ""
   },
   {
