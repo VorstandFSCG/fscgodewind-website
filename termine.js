@@ -7,6 +7,16 @@ const VEREINS_TERMINE = [
     "text": "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung, Vertretungsvollmacht und die Anträge auf Mitgliedschaft.",
     "dokumente": "Vollversammlung 23.1.2027.pdf, Antrag auf Mitgliedschaft Ralph Schulze-Schimmelpfennig.pdf, Antrag auf Mitgliedschaft Thomas Bloch.pdf",
     "bilder": ""
+  },
+  {
+    "datum": "4.12.2026",
+    "zeit": "ab 16 Uhr",
+    "titel": "testermin",
+    "ort": "clubhätte",
+    "text": "SFSFGs",
+    "dokumente": "FSC_Godewind_Abschlag_Pacht_2026.pdf",
+    "bilder": "IMG_20240523_201645.JPG",
+    "videos": "https://youtu.be/pEyOpXFgPpk?si=mRp_9-u8rNDBKo02"
   }
 ];
 
