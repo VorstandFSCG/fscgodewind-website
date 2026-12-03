@@ -974,21 +974,48 @@
       '</div>';
     }
 
+    function sortierWertTermin(datumStr) {
+      var s = (datumStr || '').trim();
+      var m = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (m) return parseInt(m[3], 10) * 10000 + parseInt(m[2], 10) * 100 + parseInt(m[1], 10);
+      var monate = { januar: 1, februar: 2, maerz: 3, märz: 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
+      var jahrMatch = s.match(/(\d{4})/);
+      var jahr = jahrMatch ? parseInt(jahrMatch[1], 10) : 9999;
+      var lower = s.toLowerCase();
+      for (var name in monate) {
+        if (lower.indexOf(name) !== -1) return jahr * 10000 + monate[name] * 100 + 28;
+      }
+      return jahr * 10000 + 9999;
+    }
+
     function istArchiviert(t) {
       if (t.archiv) return true;
-      var match = (t.datum || "").match(/(\d{4})/);
-      if (match && parseInt(match[1], 10) <= 2026) return true;
-      return false;
+      var s = (t.datum || '').trim();
+      var daten = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/g);
+      var heute = new Date();
+      var heuteWert = heute.getFullYear() * 10000 + (heute.getMonth() + 1) * 100 + heute.getDate();
+      if (daten && daten.length > 0) {
+        var letztesDatum = daten[daten.length - 1].split('.');
+        var endWert = parseInt(letztesDatum[2], 10) * 10000 + parseInt(letztesDatum[1], 10) * 100 + parseInt(letztesDatum[0], 10);
+        return endWert < heuteWert;
+      }
+      return sortierWertTermin(s) < heuteWert;
     }
 
     function baueJahrestermineUndArchivAuf() {
       var aktContainer = document.getElementById('automatische-terminliste');
       var archContainer = document.getElementById('automatische-archivliste');
-      var basisTermine = (typeof VEREINS_TERMINE !== 'undefined') ? VEREINS_TERMINE : [];
+      var basisTermine = (typeof VEREINS_TERMINE !== 'undefined') ? VEREINS_TERMINE.slice() : [];
       var altesArchiv = (typeof ARCHIV_ALT !== 'undefined') ? ARCHIV_ALT : [];
 
-      var aktuelleListe = basisTermine.filter(function(t) { return !istArchiviert(t); });
-      var archivListe = basisTermine.filter(function(t) { return istArchiviert(t); }).concat(altesArchiv);
+      var aktuelleListe = basisTermine
+        .filter(function(t) { return !istArchiviert(t); })
+        .sort(function(a, b) { return sortierWertTermin(a.datum) - sortierWertTermin(b.datum); });
+
+      var archivListe = basisTermine
+        .filter(function(t) { return istArchiviert(t); })
+        .sort(function(a, b) { return sortierWertTermin(b.datum) - sortierWertTermin(a.datum); })
+        .concat(altesArchiv);
 
       if (aktContainer) {
         aktContainer.innerHTML = aktuelleListe.length > 0
