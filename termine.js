@@ -128,6 +128,16 @@ const VEREINS_TERMINE = [
     "dokumente": "",
     "bilder": "",
     "videos": ""
+  },
+  {
+    "datum": "09.12.2026",
+    "zeit": "12.00",
+    "titel": "test",
+    "ort": "test",
+    "text": "asdasf",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
