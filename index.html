@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
@@ -156,45 +156,64 @@
     .dropdown-inhalt button:hover { background: var(--sky); }
     .nav-item:hover .dropdown-inhalt { display: block; }
 
-    /* GROSSER HERO-KOPFBEREICH MIT HAFENBILD */
+    /* GROSSER HERO-KOPFBEREICH MIT VOLLEM, LEUCHTENDEM HAFENBILD */
     .hero {
       position: relative;
       background-color: var(--navy);
-      background-image: linear-gradient(135deg, rgba(15, 41, 66, 0.65) 0%, rgba(15, 41, 66, 0.45) 100%),
+      background-image: linear-gradient(180deg, rgba(15, 41, 66, 0.12) 0%, rgba(15, 41, 66, 0.18) 100%),
                         url('bilder/hintergrund.jpg'),
-                        url('https://image.jimcdn.com/app/cms/image/transf/none/path/sb61be5af070fed2f/backgroundarea/i5e82fd4fa3fc5e7b/version/1721031351/image.jpg');
+                        url('hintergrund.jpg');
       background-size: cover;
       background-position: center center;
+      background-repeat: no-repeat;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: white;
-      padding: 55px 20px 75px 20px;
+      padding: 60px 20px 85px 20px;
       text-align: center;
     }
     .hero-inner {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto;
     }
     .hero-tag {
       display: inline-block;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(15, 41, 66, 0.55);
+      border: 1px solid rgba(255,255,255,0.5);
       padding: 5px 14px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 14px;
       letter-spacing: 0.4px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
     }
     .hero h1 {
-      font-size: clamp(26px, 4vw, 42px);
-      margin: 0 0 12px 0;
+      font-size: clamp(26px, 4vw, 44px);
+      margin: 0 0 16px 0;
       font-weight: 800;
       line-height: 1.2;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.85);
+    }
+    .hero-banner-img {
+      display: block;
+      max-width: min(100%, 720px);
+      max-height: 150px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 18px auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.35);
     }
     .hero p {
       font-size: 18px;
-      color: #f1f5f9;
+      color: #ffffff;
       margin: 0 auto 12px auto;
-      max-width: 650px;
+      max-width: 680px;
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.9);
     }
     .hero-buttons {
       display: flex;
@@ -216,8 +235,8 @@
     }
     .btn-hero.prim { background: var(--gold); color: var(--navy); }
     .btn-hero.prim:hover { background: #fbbf24; transform: translateY(-2px); }
-    .btn-hero.sek { background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.5); }
-    .btn-hero.sek:hover { background: rgba(255,255,255,0.3); }
+    .btn-hero.sek { background: rgba(15, 41, 66, 0.55); color: white; border: 1px solid rgba(255,255,255,0.65); }
+    .btn-hero.sek:hover { background: rgba(15, 41, 66, 0.75); }
 
     /* SCHNELL-INFO-LEISTE */
     .quick-bar {
@@ -467,8 +486,9 @@
 
     /* ANPASSUNGEN FÜR TABLETS & SMARTPHONES */
     @media (max-width: 768px) {
-      .hero { padding: 35px 15px 55px 15px; }
+      .hero { min-height: 360px; padding: 38px 15px 60px 15px; }
       .hero p { font-size: 15px; }
+      .hero-banner-img { max-height: 110px; }
       .btn-hero { width: 100%; max-width: 320px; }
       .nav-inner { justify-content: center; padding: 6px 10px; }
       .brand { width: 100%; justify-content: center; padding: 6px 0; }
@@ -523,6 +543,7 @@
     <div class="hero-inner">
       <div class="hero-tag">⚓ Ostseebad Wustrow • Saaler Bodden • Seit 1953</div>
       <h1>Fischländischer Segelclub Godewind</h1>
+      <img src="bilder/banner.jpg" onerror="this.onerror=null;this.src='banner.jpg';" alt="Banner FSC Godewind" class="hero-banner-img">
       <p>Segelsport, gelebte Gemeinschaft und maritimes Kulturerbe zwischen Ostsee und Bodden – offen für Gastlieger, Familien und neue Mitsegler.</p>
 
       <div id="hero-buttons-gastlieger" class="hero-buttons" style="display: none;">
@@ -751,7 +772,7 @@
 
         <h3 style="margin-top: 30px;">📍 Lage & Anfahrt (Ostseebad Wustrow – Hafenstr. 14–22)</h3>
         <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px;">
-          <iframe width="100%" height="390" frameborder="0" scrolling="no" src="https://www.openstreetmap.org/export/embed.html?bbox=12.3920%2C54.3360%2C12.4150%2C54.3460&amp;layer=mapnik&amp;marker=54.3408%2C12.4035" style="border: 0;"></iframe>
+          <iframe width="100%" height="390" frameborder="0" scrolling="no" src="https://www.openstreetmap.org/export/embed.html?bbox=12.3915%2C54.3395%2C12.4075%2C54.3470&amp;layer=mapnik&amp;marker=54.343289%2C12.399525" style="border: 0;"></iframe>
         </div>
       </section>
 
