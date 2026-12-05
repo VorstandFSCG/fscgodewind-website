@@ -6,7 +6,7 @@ const VEREINS_TERMINE = [
     "ort": "sdfdf",
     "text": "Hallo , ich teste hier gerade die funktionalitäten des managements unserer neuen website. Also hier steht manches, das wieder gelöscht werden wird. website",
     "dokumente": "testdatei, Angebot_Haustür_Daku.pdf",
-    "bilder": "testbild, IMG_1225.jpg.jpg",
+    "bilder": "testbild, IMG_1225.jpg.jpg, hintergrund.jpg",
     "videos": ""
   },
   {
