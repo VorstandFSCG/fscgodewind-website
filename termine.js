@@ -1,15 +1,5 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "09.12.2026",
-    "zeit": "12.00",
-    "titel": "test",
-    "ort": "test",
-    "text": "asdasf",
-    "dokumente": "Fahrtbericht.pdf",
-    "bilder": "IMG_20240525_210402.JPG",
-    "videos": "https://youtu.be/sc6JfagSWvU?si=4LkeQNVBZ4gNkhFU"
-  },
-  {
     "datum": "02.01.2027",
     "zeit": "8.00",
     "titel": "aDaw",
