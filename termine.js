@@ -1,15 +1,5 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "02.01.2027",
-    "zeit": "8.00",
-    "titel": "aDaw",
-    "ort": "asfsdf",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "23.01.2027",
     "zeit": "09:30 Uhr",
     "titel": "Ordentliche Mitgliederversammlung",
