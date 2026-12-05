@@ -1,15 +1,5 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "09.12.2023",
-    "zeit": "23 Uhr",
-    "titel": "adeaf",
-    "ort": "sdfdf",
-    "text": "Hallo , ich teste hier gerade die funktionalitäten des managements unserer neuen website. Also hier steht manches, das wieder gelöscht werden wird. website",
-    "dokumente": "testdatei, Angebot_Haustür_Daku.pdf",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "09.12.2026",
     "zeit": "12.00",
     "titel": "test",
