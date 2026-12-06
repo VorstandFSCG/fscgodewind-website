@@ -5,7 +5,7 @@ const VEREINS_TERMINE = [
     "titel": "Ordentliche Mitgliederversammlung",
     "ort": "Kurklinik",
     "text": "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung, Vertretungsvollmacht und die Anträge auf Mitgliedschaft.",
-    "dokumente": "Vollversammlung 23.1.2027.pdf, Antrag auf Mitgliedschaft Ralph Schulze-Schimmelpfennig.pdf, Antrag auf Mitgliedschaft Thomas Bloch.pdf",
+    "dokumente": "",
     "bilder": "",
     "videos": ""
   },
