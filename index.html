@@ -977,12 +977,22 @@
           return '<a href="' + url + '" target="_blank" rel="noopener" class="dokument-link">🎬 ' + label + '</a>';
         }).join('') + '</div>';
       }
-
       var bilderHtml = "";
       if (t.bilder && t.bilder.trim() !== "") {
         bilderHtml = '<div class="galerie">' + t.bilder.split(',').map(function(f) {
           var name = f.trim();
-          return '<a href="bilder/' + name + '" target="_blank"><img src="bilder/' + name + '" alt="Vereinsfoto"></a>';
+          var ohneArchiv = name.replace(/^archiv\//i, '');
+          var pfade = [
+            'bilder/' + name,
+            'Bilder/' + name,
+            'bilder/' + ohneArchiv,
+            'Bilder/' + ohneArchiv
+          ];
+          return '<a href="' + pfade[0] + '" target="_blank" onclick="this.href=this.querySelector(\'img\').src">' +
+            '<img src="' + pfade[0] + '" data-pfade=\'' + JSON.stringify(pfade) + '\' data-idx="0" ' +
+            'onerror="var list=JSON.parse(this.dataset.pfade); var next=parseInt(this.dataset.idx,10)+1; if(next<list.length){this.dataset.idx=next; this.src=list[next];}else{this.onerror=null;}" ' +
+            'alt="Vereinsfoto">' +
+          '</a>';
         }).join('') + '</div>';
       }
 
@@ -1068,3 +1078,5 @@
   </script>
 </body>
 </html>
+
+      
