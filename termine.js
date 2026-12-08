@@ -70,6 +70,16 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
+    "datum": "11.06.-13.06.2027",
+    "zeit": "ganztägig",
+    "titel": "Silvia Dabels Private Feier",
+    "ort": "Clubraum Wustrow",
+    "text": "Silvia Dabels Private Feier",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "19.06.2027",
     "zeit": "Uhrzeit folgt",
     "titel": "Sommernachtssegeln",
