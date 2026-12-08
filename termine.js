@@ -1,6 +1,6 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "09.12.-13.12.2026",
+    "datum": "09.12.-12.12.2026",
     "zeit": "Ganztägig",
     "titel": "Testtisch",
     "ort": "Clubraum Wustrow",
