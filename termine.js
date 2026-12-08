@@ -50,6 +50,16 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
+    "datum": "16.05.2027-17.05.2027",
+    "zeit": "ganztägig",
+    "titel": "Geburtstagfeier Bernd Schwalger",
+    "ort": "Clubraum",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "19.06.2027",
     "zeit": "Uhrzeit folgt",
     "titel": "Sommernachtssegeln",
