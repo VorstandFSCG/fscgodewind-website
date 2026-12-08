@@ -1,6 +1,6 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "16.05-17-05.20207",
+    "datum": "16.05-17.05.20207",
     "zeit": "ganztägig",
     "titel": "Geburtstagfeier Bernd Schwalger",
     "ort": "Clubraum Wustrow",
