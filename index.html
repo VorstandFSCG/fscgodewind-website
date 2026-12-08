@@ -702,13 +702,15 @@
           <img src="bilder/clubraum-aussen.jpg" onerror="this.onerror=null;this.src='https://image.jimcdn.com/app/cms/image/transf/dimension=478x10000:format=jpg/path/sb61be5af070fed2f/image/id6fda6cb3d4706a0/version/1699958126/image.jpg';" alt="Clubraum FSC Godewind">
           <div class="clubraum-intro-text">
             <h3 style="margin-top: 0;">Nutzung & Reservierung unseres Clubraumes</h3>
-            <p style="margin-bottom:0;">Im Live-Kalender siehst du alle aktuellen Belegungen direkt aus dem Vereinskalender. Freie Tage kannst du bequem über das Formular <strong>„Clubraum-Reservierung anfragen“</strong> darunter beim Vorstand anfragen.</p>
+            <p style="margin-bottom:0;">Unten siehst du alle aktuellen Clubraum-Belegungen sowie den Vereinskalender. Freie Tage kannst du bequem über das Formular <strong>„Clubraum-Reservierung anfragen“</strong> darunter beim Vorstand anfragen.</p>
           </div>
         </div>
 
-        <h3 style="margin-bottom: 10px;">📅 Aktueller Belegungskalender (Live-Ansicht)</h3>
+        <div id="clubraum-terminliste" style="margin-bottom: 24px;"></div>
+
+        <h3 style="margin-bottom: 10px;">📅 Aktueller Belegungskalender (Monatsansicht)</h3>
         <div class="google-embed-box">
-          <iframe src="https://calendar.google.com/calendar/embed?src=ca239805c15cd04c85d2fac3251d49b020a4fbd81606e6e66a3287a8599194db%40group.calendar.google.com&ctz=Europe%2FBerlin&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&wkst=2&hl=de" style="border: 0; display: block;" width="100%" height="560" frameborder="0" scrolling="no"></iframe>
+          <iframe src="https://calendar.google.com/calendar/embed?src=drqpuhpp491csjtj3io77tigfkpttifs%40import.calendar.google.com&ctz=Europe%2FBerlin&mode=MONTH&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&wkst=2&hl=de" style="border: 0; display: block;" width="100%" height="560" frameborder="0" scrolling="no"></iframe>
         </div>
 
         <form id="clubraum-form" action="https://formspree.io/f/mnpdepaz" method="POST" class="nicht-drucken anfrage-box">
@@ -851,6 +853,17 @@
         <h3>Datenschutzerklärung (DSGVO)</h3>
         <p style="font-size: 14px; color: #475569;">
           Diese Webseite kommt ohne Werbe- oder Tracking-Cookies aus. Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage innerhalb des Vereins verwendet. Auf den Unterseiten „Anfahrt“ (OpenStreetMap), „Wind & Wetter“ (Windy) und „Belegung Clubraum“ (Google Kalender) werden Inhalte der jeweiligen Anbieter geladen.
+        </p>
+        <h4 style="color: var(--navy); margin-top: 18px; margin-bottom: 6px;">Kontakt- und Buchungsformular (Formspree)</h4>
+        <p style="font-size: 14px; color: #475569;">
+          Wenn Sie uns per Kontakt- oder Buchungsformular (z. B. zur Reservierung des Clubraums oder für Mitsegel-Anfragen) Nachrichten zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert und verarbeitet.
+        </p>
+        <p style="font-size: 14px; color: #475569;">
+          Für die technische Bereitstellung und Weiterleitung der Formulareingaben per E-Mail nutzen wir den Dienst <strong>Formspree</strong> (Formspree Inc., 21750 Hardy Oak Blvd Ste 104 PMB 86350, San Antonio, TX 78258, USA). Die von Ihnen eingegebenen Daten werden hierbei über die Server von Formspree verarbeitet und an unser Vereins-E-Mail-Postfach weitergeleitet. Eine Datenübermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln bzw. einer Zertifizierung nach dem EU-US Data Privacy Framework (DPF).
+        </p>
+        <p style="font-size: 14px; color: #475569;">
+          Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen / Vertragserfüllung) bzw. unseres berechtigten Interesses an einer effektiven Bearbeitung der Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen finden Sie in der Datenschutzerklärung von Formspree unter:
+          <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">https://formspree.io/legal/privacy-policy</a>
         </p>
       </section>
 
@@ -1036,6 +1049,7 @@
     function baueJahrestermineUndArchivAuf() {
       var aktContainer = document.getElementById('automatische-terminliste');
       var archContainer = document.getElementById('automatische-archivliste');
+      var clubraumContainer = document.getElementById('clubraum-terminliste');
       var basisTermine = (typeof VEREINS_TERMINE !== 'undefined') ? VEREINS_TERMINE.slice() : [];
       var altesArchiv = (typeof ARCHIV_ALT !== 'undefined') ? ARCHIV_ALT : [];
 
@@ -1052,6 +1066,19 @@
         aktContainer.innerHTML = aktuelleListe.length > 0
           ? aktuelleListe.map(function(t, i) { return erzeugeTerminKarteHtml(t, i, 'akt'); }).join('')
           : '<p>Aktuell sind keine Termine eingetragen.</p>';
+      }
+
+      if (clubraumContainer) {
+        var clubraumTermine = aktuelleListe.filter(function(t) {
+          var ortText = (t.ort || '').toLowerCase();
+          var titelText = (t.titel || '').toLowerCase();
+          return ortText.indexOf('clubraum') !== -1 || titelText.indexOf('clubraum') !== -1;
+        });
+
+        clubraumContainer.innerHTML = clubraumTermine.length > 0
+          ? '<h3 style="margin-bottom: 10px;">🏠 Gebuchte Clubraum-Termine</h3>' +
+            clubraumTermine.map(function(t, i) { return erzeugeTerminKarteHtml(t, i, 'cr'); }).join('')
+          : '<p style="color: #64748b; font-size: 14px;">Aktuell liegen keine eingetragenen Clubraum-Reservierungen vor.</p>';
       }
 
       if (archContainer) {

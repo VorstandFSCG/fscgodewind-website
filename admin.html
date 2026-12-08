@@ -112,7 +112,7 @@
             <input type="text" id="f-titel" placeholder="z. B. Stammtisch Nr. 1">
           </div>
           <div class="admin-feld">
-            <label>Ort *</label>
+            <label>Ort * (für Clubraum-Plan bitte „Clubraum“ eintragen)</label>
             <input type="text" id="f-ort" placeholder="z. B. Clubraum Wustrow">
           </div>
         </div>
@@ -377,6 +377,7 @@
     }
 
     function erzeugeIcsInhalt(liste) {
+      var jetztStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
       var zeilen = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -401,7 +402,7 @@
 
         zeilen.push('BEGIN:VEVENT');
         zeilen.push('UID:fscg-' + startTag + '-' + idx + '@fscgodewind-wustrow.de');
-        zeilen.push('DTSTAMP:20261203T080000Z');
+        zeilen.push('DTSTAMP:' + jetztStamp);
 
         if (zeitMatch && daten.length === 1) {
           var std = zeitMatch[1].padStart(2, '0');
