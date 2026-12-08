@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  ftp-deploy:
+  sftp-deploy:
     name: SFTP Upload zu IONOS
     runs-on: ubuntu-latest
 
@@ -14,17 +15,13 @@ jobs:
       - name: Aktuellen Stand aus GitHub laden
         uses: actions/checkout@v4
 
-      - name: Dateien per SFTP auf IONOS-Webspace synchronisieren
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Dateien per SFTP auf IONOS-Webspace uebertragen
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.5
         with:
           server: ${{ secrets.IONOS_FTP_SERVER }}
           username: ${{ secrets.IONOS_FTP_USER }}
           password: ${{ secrets.IONOS_FTP_PASSWORD }}
-          protocol: ftp
           port: 22
-          server-dir: /
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/README.md
+          local_path: './*'
+          remote_path: '/'
+          sftpArgs: '-o ConnectTimeout=10 -o StrictHostKeyChecking=no'
