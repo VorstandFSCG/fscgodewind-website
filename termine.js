@@ -80,7 +80,7 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
-    "datum": "02.07.–04.07.2027",
+    "datum": "02.07.-04.07.2027",
     "zeit": "",
     "titel": "Zeesbootregatta",
     "ort": "Vereinshafen Wustrow",
