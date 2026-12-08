@@ -10,6 +10,16 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
+    "datum": "09.12.-13.12.2026",
+    "zeit": "Ganztägig",
+    "titel": "Testtisch",
+    "ort": "Clubraum Wustrow",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "23.01.2027",
     "zeit": "09:30 Uhr",
     "titel": "Ordentliche Mitgliederversammlung",
