@@ -1,15 +1,5 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "16.05-17.05.20207",
-    "zeit": "ganztägig",
-    "titel": "Geburtstagfeier Bernd Schwalger",
-    "ort": "Clubraum Wustrow",
-    "text": "Geburtstagsfeier Bernd Schwalger",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "09.12.-13.12.2026",
     "zeit": "Ganztägig",
     "titel": "Testtisch",
@@ -65,6 +55,16 @@ const VEREINS_TERMINE = [
     "titel": "Männertagstour",
     "ort": "Treffpunkt Barhöft",
     "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "16.05-17.05.2027",
+    "zeit": "ganztägig",
+    "titel": "Geburtstagfeier Bernd Schwalger",
+    "ort": "Clubraum Wustrow",
+    "text": "Geburtstagsfeier Bernd Schwalger",
     "dokumente": "",
     "bilder": "",
     "videos": ""
