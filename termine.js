@@ -130,6 +130,16 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
+    "datum": "9.12.-22.12.2027",
+    "zeit": "ganztägig",
+    "titel": "test",
+    "ort": "Clubraum Wustrow",
+    "text": "Test",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "Dezember 2027",
     "zeit": "",
     "titel": "Stammtisch Nr. 2",
