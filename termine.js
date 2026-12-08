@@ -60,6 +60,16 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
+    "datum": "04.-06.06.2027",
+    "zeit": "ganztägig",
+    "titel": "Silvana Kieckbusch Jugendweihefeier",
+    "ort": "Clubraum Wustrow",
+    "text": "Silvana Kieckbusch Jugendweihefeier",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "19.06.2027",
     "zeit": "Uhrzeit folgt",
     "titel": "Sommernachtssegeln",
