@@ -1,4 +1,3 @@
-
 const VEREINS_TERMINE = [
   {
     "datum": "23.01.2027",
