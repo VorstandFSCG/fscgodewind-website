@@ -19,9 +19,8 @@ jobs:
           server: ${{ secrets.IONOS_FTP_SERVER }}
           username: ${{ secrets.IONOS_FTP_USER }}
           password: ${{ secrets.IONOS_FTP_PASSWORD }}
-          protocol: sftp
-          port: 22
-          local-dir: ./
+          protocol: ftps
+         local-dir: ./
           server-dir: /
           exclude: |
             **/.git*
