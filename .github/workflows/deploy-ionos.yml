@@ -11,15 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: SFTP Deploy zu IONOS
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.5
+      - name: SFTP Sync zu IONOS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.IONOS_FTP_SERVER }}
           username: ${{ secrets.IONOS_FTP_USER }}
           password: ${{ secrets.IONOS_FTP_PASSWORD }}
+          protocol: sftp
           port: 22
-          local_path: './*'
-          remote_path: '/'
-          sftp_only: true
+          local-dir: ./
+          server-dir: /
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/bilder/archiv/**
