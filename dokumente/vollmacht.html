@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stimmrechtsvollmacht – Fischländischer Segelclub Godewind e.V.</title>
+  <style>
+    :root {
+      --navy: #0f2c59;
+      --blue: #1d4ed8;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --border: #d1d9e6;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.06);
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 0 0 1.5rem;
+    }
+    legend {
+      font-weight: 700;
+      color: var(--navy);
+      padding: 0 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.5rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+    .radio-cell {
+      text-align: center;
+      width: 85px;
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .checkbox-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+    .checkbox-row input { margin-top: 0.3rem; }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    button {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.8rem 1.5rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--blue); }
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .status {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      display: none;
+    }
+    .status.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .status.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weisungsgebundene Stimmrechtsvollmacht</h1>
+    <p class="subtitle">Fischländischer Segelclub Godewind e.V. (FSCG) – Mitgliederversammlung</p>
+
+    <form id="vollmachtForm" action="send-vollmacht.php" method="post">
+      <fieldset>
+        <legend>1. Vollmachtgeber/in (stimmberechtigtes Mitglied)</legend>
+        <div class="grid">
+          <div>
+            <label for="vollmachtgeber_name">Vor- und Nachname *</label>
+            <input type="text" id="vollmachtgeber_name" name="vollmachtgeber_name" required>
+          </div>
+          <div>
+            <label for="mitgliedsnummer">Mitgliedsnummer (falls bekannt)</label>
+            <input type="text" id="mitgliedsnummer" name="mitgliedsnummer">
+          </div>
+          <div>
+            <label for="vollmachtgeber_email">E-Mail-Adresse (für Kopie &amp; Rückfragen) *</label>
+            <input type="email" id="vollmachtgeber_email" name="vollmachtgeber_email" required>
+          </div>
+          <div>
+            <label for="mitgliedsart">Mitgliedsstatus *</label>
+            <select id="mitgliedsart" name="mitgliedsart" required>
+              <option value="Ordentliches Mitglied">Ordentliches Mitglied</option>
+              <option value="Familienmitglied (stimmberechtigt)">Familienmitglied (stimmberechtigt)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Bevollmächtigte Person &amp; Versammlungsdatum</legend>
+        <div class="grid">
+          <div>
+            <label for="bevollmaechtigter_name">Bevollmächtigtes Vereinsmitglied (Vor- und Nachname) *</label>
+            <input type="text" id="bevollmaechtigter_name" name="bevollmaechtigter_name" required>
+          </div>
+          <div>
+            <label for="versammlung_datum">Datum der Mitgliederversammlung *</label>
+            <input type="date" id="versammlung_datum" name="versammlung_datum" required>
+          </div>
+        </div>
+        <p class="hint">Hinweis: Das Stimmrecht kann gemäß Satzung nur auf ein anderes stimmberechtigtes Vereinsmitglied übertragen werden.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Weisungen zu den Tagesordnungspunkten (TOP)</legend>
+        <p class="hint">Bitte legen Sie für jeden Beschluss-TOP verbindlich fest, wie die bevollmächtigte Person abstimmen soll:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tagesordnungspunkt</th>
+              <th class="radio-cell">Ja</th>
+              <th class="radio-cell">Nein</th>
+              <th class="radio-cell">Enthaltung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TOP 3:</strong> Genehmigung des Protokolls der letzten Mitgliederversammlung</td>
+              <td class="radio-cell"><input type="radio" name="top_3" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="top_3" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="top_3" value="Enthaltung"></td>
+            </tr>
+            <tr>
+              <td><strong>TOP 5:</strong> Genehmigung des Jahresabschlusses / Kassenberichts</td>
+              <td class="radio-cell"><input type="radio" name="top_5" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="top_5" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="top_5" value="Enthaltung"></td>
+            </tr>
+            <tr>
+              <td><strong>TOP 6:</strong> Entlastung des Vorstandes</td>
+              <td class="radio-cell"><input type="radio" name="top_6" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="top_6" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="top_6" value="Enthaltung"></td>
+            </tr>
+            <tr>
+              <td><strong>TOP 7:</strong> Haushaltsplan / Beitrags- und Gebührenordnung</td>
+              <td class="radio-cell"><input type="radio" name="top_7" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="top_7" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="top_7" value="Enthaltung"></td>
+            </tr>
+            <tr>
+              <td><strong>TOP 8:</strong> Wahlen / Anträge laut Einladung</td>
+              <td class="radio-cell"><input type="radio" name="top_8" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="top_8" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="top_8" value="Enthaltung"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 1rem;">
+          <label for="bemerkungen">Zusätzliche Weisungen / Bemerkungen zu einzelnen Anträgen oder Wahlen</label>
+          <textarea id="bemerkungen" name="bemerkungen" rows="3" placeholder="Optional: konkrete Vorgaben zu Kandidaten oder Einzelanträgen"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Bestätigung</legend>
+        <div class="checkbox-row">
+          <input type="checkbox" id="bestaetigung" name="bestaetigung" required>
+          <label for="bestaetigung" style="font-weight:400; margin:0;">
+            Ich bevollmächtige die oben genannte Person, mein Stimmrecht auf der angegebenen Mitgliederversammlung des FSC Godewind e.V. gemäß meinen vorstehenden Weisungen auszuüben. Mir ist bekannt, dass die Vollmacht nur bei rechtzeitigem Eingang vor Versammlungsbeginn wirksam wird.
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Vollmacht verbindlich an Vorstand senden</button>
+        <button type="button" class="secondary" onclick="window.print()">Als PDF / Papier drucken</button>
+      </div>
+
+      <div id="statusBox" class="status" role="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('vollmachtForm');
+    const statusBox = document.getElementById('statusBox');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusBox.className = 'status';
+      statusBox.textContent = 'Wird gesendet …';
+      statusBox.style.display = 'block';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          statusBox.className = 'status ok';
+          statusBox.textContent = data.message || 'Vielen Dank! Ihre Stimmrechtsvollmacht wurde erfolgreich übermittelt.';
+          form.reset();
+        } else {
+          statusBox.className = 'status err';
+          statusBox.textContent = data.message || 'Fehler beim Versenden. Bitte prüfen Sie Ihre Eingaben oder drucken Sie das Formular aus.';
+        }
+      } catch (err) {
+        statusBox.className = 'status err';
+        statusBox.textContent = 'Verbindungsfehler beim Senden. Bitte nutzen Sie alternativ die Druckfunktion.';
+      }
+    });
+  </script>
+</body>
+</html>
