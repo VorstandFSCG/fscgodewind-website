@@ -18,7 +18,7 @@ jobs:
         with:
           server: ${{ access-5022065089.webspace-host.com }}
           username: ${{ su1370442 }}
-          password: ${{ Ionos18347' }}
+          password: ${{ Ionos18347# }}
           port: 22
           local_path: './*'
           remote_path: '/'
