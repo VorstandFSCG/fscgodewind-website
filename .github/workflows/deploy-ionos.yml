@@ -13,16 +13,13 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v5
 
-      - name: FTPS Sync zu IONOS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: SFTP Sync zu IONOS
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
-          server: ${{ secrets.IONOS_FTP_SERVER }}
           username: ${{ secrets.IONOS_FTP_USER }}
+          server: access-5022065089.webspace-host.com
           password: ${{ secrets.IONOS_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./
-          server-dir: /
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/bilder/archiv/**
+          port: 22
+          local_path: './*'
+          remote_path: '/'
+          sftpArgs: '-o StrictHostKeyChecking=no'
