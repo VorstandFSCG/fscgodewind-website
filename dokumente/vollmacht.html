@@ -129,6 +129,7 @@
       cursor: pointer;
     }
     button:hover { background: var(--blue); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.secondary {
       background: #e2e8f0;
       color: var(--text);
@@ -138,6 +139,7 @@
       padding: 0.9rem 1rem;
       border-radius: 8px;
       display: none;
+      word-break: break-word;
     }
     .status.ok {
       display: block;
@@ -158,25 +160,30 @@
     <h1>Weisungsgebundene Stimmrechtsvollmacht</h1>
     <p class="subtitle">Fischländischer Segelclub Godewind e.V. (FSCG) – Mitgliederversammlung</p>
 
-    <form id="vollmachtForm" action="send-vollmacht.php" method="post">
+    <form id="vollmachtForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="97a512b8-9e4d-4d09-b9ce-622c2a619f11">
+      <input type="hidden" name="subject" value="Neue Stimmrechtsvollmacht – FSC Godewind">
+      <input type="hidden" name="from_name" value="FSC Godewind Website">
+      <input type="checkbox" name="botcheck" style="display:none;">
+
       <fieldset>
         <legend>1. Vollmachtgeber/in (stimmberechtigtes Mitglied)</legend>
         <div class="grid">
           <div>
             <label for="vollmachtgeber_name">Vor- und Nachname *</label>
-            <input type="text" id="vollmachtgeber_name" name="vollmachtgeber_name" required>
+            <input type="text" id="vollmachtgeber_name" name="Vollmachtgeber" required>
           </div>
           <div>
             <label for="mitgliedsnummer">Mitgliedsnummer (falls bekannt)</label>
-            <input type="text" id="mitgliedsnummer" name="mitgliedsnummer">
+            <input type="text" id="mitgliedsnummer" name="Mitgliedsnummer">
           </div>
           <div>
-            <label for="vollmachtgeber_email">E-Mail-Adresse (für Kopie &amp; Rückfragen) *</label>
-            <input type="email" id="vollmachtgeber_email" name="vollmachtgeber_email" required>
+            <label for="vollmachtgeber_email">E-Mail-Adresse (für Rückfragen) *</label>
+            <input type="email" id="vollmachtgeber_email" name="email" required>
           </div>
           <div>
             <label for="mitgliedsart">Mitgliedsstatus *</label>
-            <select id="mitgliedsart" name="mitgliedsart" required>
+            <select id="mitgliedsart" name="Mitgliedsstatus" required>
               <option value="Ordentliches Mitglied">Ordentliches Mitglied</option>
               <option value="Familienmitglied (stimmberechtigt)">Familienmitglied (stimmberechtigt)</option>
             </select>
@@ -189,11 +196,11 @@
         <div class="grid">
           <div>
             <label for="bevollmaechtigter_name">Bevollmächtigtes Vereinsmitglied (Vor- und Nachname) *</label>
-            <input type="text" id="bevollmaechtigter_name" name="bevollmaechtigter_name" required>
+            <input type="text" id="bevollmaechtigter_name" name="Bevollmaechtigter" required>
           </div>
           <div>
             <label for="versammlung_datum">Datum der Mitgliederversammlung *</label>
-            <input type="date" id="versammlung_datum" name="versammlung_datum" required>
+            <input type="date" id="versammlung_datum" name="Versammlungsdatum" required>
           </div>
         </div>
         <p class="hint">Hinweis: Das Stimmrecht kann gemäß Satzung nur auf ein anderes stimmberechtigtes Vereinsmitglied übertragen werden.</p>
@@ -214,46 +221,46 @@
           <tbody>
             <tr>
               <td><strong>TOP 3:</strong> Genehmigung des Protokolls der letzten Mitgliederversammlung</td>
-              <td class="radio-cell"><input type="radio" name="top_3" value="Ja" required></td>
-              <td class="radio-cell"><input type="radio" name="top_3" value="Nein"></td>
-              <td class="radio-cell"><input type="radio" name="top_3" value="Enthaltung"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_3_Protokoll" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="TOP_3_Protokoll" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_3_Protokoll" value="Enthaltung"></td>
             </tr>
             <tr>
               <td><strong>TOP 5:</strong> Genehmigung des Jahresabschlusses / Kassenberichts</td>
-              <td class="radio-cell"><input type="radio" name="top_5" value="Ja" required></td>
-              <td class="radio-cell"><input type="radio" name="top_5" value="Nein"></td>
-              <td class="radio-cell"><input type="radio" name="top_5" value="Enthaltung"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_5_Jahresabschluss" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="TOP_5_Jahresabschluss" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_5_Jahresabschluss" value="Enthaltung"></td>
             </tr>
             <tr>
               <td><strong>TOP 6:</strong> Entlastung des Vorstandes</td>
-              <td class="radio-cell"><input type="radio" name="top_6" value="Ja" required></td>
-              <td class="radio-cell"><input type="radio" name="top_6" value="Nein"></td>
-              <td class="radio-cell"><input type="radio" name="top_6" value="Enthaltung"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_6_Entlastung" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="TOP_6_Entlastung" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_6_Entlastung" value="Enthaltung"></td>
             </tr>
             <tr>
               <td><strong>TOP 7:</strong> Haushaltsplan / Beitrags- und Gebührenordnung</td>
-              <td class="radio-cell"><input type="radio" name="top_7" value="Ja" required></td>
-              <td class="radio-cell"><input type="radio" name="top_7" value="Nein"></td>
-              <td class="radio-cell"><input type="radio" name="top_7" value="Enthaltung"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_7_Haushalt" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="TOP_7_Haushalt" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_7_Haushalt" value="Enthaltung"></td>
             </tr>
             <tr>
               <td><strong>TOP 8:</strong> Wahlen / Anträge laut Einladung</td>
-              <td class="radio-cell"><input type="radio" name="top_8" value="Ja" required></td>
-              <td class="radio-cell"><input type="radio" name="top_8" value="Nein"></td>
-              <td class="radio-cell"><input type="radio" name="top_8" value="Enthaltung"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_8_Wahlen_Antraege" value="Ja" required></td>
+              <td class="radio-cell"><input type="radio" name="TOP_8_Wahlen_Antraege" value="Nein"></td>
+              <td class="radio-cell"><input type="radio" name="TOP_8_Wahlen_Antraege" value="Enthaltung"></td>
             </tr>
           </tbody>
         </table>
         <div style="margin-top: 1rem;">
           <label for="bemerkungen">Zusätzliche Weisungen / Bemerkungen zu einzelnen Anträgen oder Wahlen</label>
-          <textarea id="bemerkungen" name="bemerkungen" rows="3" placeholder="Optional: konkrete Vorgaben zu Kandidaten oder Einzelanträgen"></textarea>
+          <textarea id="bemerkungen" name="Bemerkungen" rows="3" placeholder="Optional: konkrete Vorgaben zu Kandidaten oder Einzelanträgen"></textarea>
         </div>
       </fieldset>
 
       <fieldset>
         <legend>4. Bestätigung</legend>
         <div class="checkbox-row">
-          <input type="checkbox" id="bestaetigung" name="bestaetigung" required>
+          <input type="checkbox" id="bestaetigung" name="Bestaetigung" value="Erteilt" required>
           <label for="bestaetigung" style="font-weight:400; margin:0;">
             Ich bevollmächtige die oben genannte Person, mein Stimmrecht auf der angegebenen Mitgliederversammlung des FSC Godewind e.V. gemäß meinen vorstehenden Weisungen auszuüben. Mir ist bekannt, dass die Vollmacht nur bei rechtzeitigem Eingang vor Versammlungsbeginn wirksam wird.
           </label>
@@ -261,7 +268,7 @@
       </fieldset>
 
       <div class="actions">
-        <button type="submit">Vollmacht verbindlich an Vorstand senden</button>
+        <button type="submit" id="submitBtn">Vollmacht verbindlich an Vorstand senden</button>
         <button type="button" class="secondary" onclick="window.print()">Als PDF / Papier drucken</button>
       </div>
 
@@ -272,11 +279,13 @@
   <script>
     const form = document.getElementById('vollmachtForm');
     const statusBox = document.getElementById('statusBox');
+    const submitBtn = document.getElementById('submitBtn');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      submitBtn.disabled = true;
       statusBox.className = 'status';
-      statusBox.textContent = 'Wird gesendet …';
+      statusBox.textContent = 'Vollmacht wird übermittelt …';
       statusBox.style.display = 'block';
 
       try {
@@ -285,17 +294,20 @@
           body: new FormData(form)
         });
         const data = await res.json();
+
         if (res.ok && data.success) {
           statusBox.className = 'status ok';
-          statusBox.textContent = data.message || 'Vielen Dank! Ihre Stimmrechtsvollmacht wurde erfolgreich übermittelt.';
+          statusBox.textContent = 'Vielen Dank! Ihre Stimmrechtsvollmacht wurde erfolgreich an den Vorstand (info@fscgodewind-wustrow.de) übermittelt.';
           form.reset();
         } else {
           statusBox.className = 'status err';
-          statusBox.textContent = data.message || 'Fehler beim Versenden. Bitte prüfen Sie Ihre Eingaben oder drucken Sie das Formular aus.';
+          statusBox.textContent = data.message || 'Fehler beim Versenden. Bitte prüfen Sie Ihre Eingaben oder nutzen Sie die Druckfunktion.';
         }
       } catch (err) {
         statusBox.className = 'status err';
-        statusBox.textContent = 'Verbindungsfehler beim Senden. Bitte nutzen Sie alternativ die Druckfunktion.';
+        statusBox.textContent = 'Verbindungsfehler beim Senden: ' + err.message;
+      } finally {
+        submitBtn.disabled = false;
       }
     });
   </script>
