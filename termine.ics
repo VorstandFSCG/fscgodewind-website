@@ -74,7 +74,7 @@ LOCATION:Clubraum Wustrow
 DESCRIPTION:Silvia Dabels Private Feier
 END:VEVENT
 BEGIN:VEVENT
-UID:fscg-20270619-8@fscgodewind-wustrow.de
+UID:club-:fscg-20270619-8@fscgodewind-wustrow.de
 DTSTAMP:20261208T221002Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
@@ -82,7 +82,7 @@ SUMMARY:Sommernachtssegeln
 LOCATION:Saaler Bodden / Hafen Wustrow
 END:VEVENT
 BEGIN:VEVENT
-UID:fscg-20270704-9@fscgodewind-wustrow.de
+UID:club-:fscg-20270704-9@fscgodewind-wustrow.de
 DTSTAMP:20261208T221002Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
@@ -90,7 +90,7 @@ SUMMARY:Zeesbootregatta
 LOCATION:Vereinshafen Wustrow
 END:VEVENT
 BEGIN:VEVENT
-UID:fscg-20270731-10@fscgodewind-wustrow.de
+UID:club-:fscg-20270731-10@fscgodewind-wustrow.de
 DTSTAMP:20261208T221002Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
