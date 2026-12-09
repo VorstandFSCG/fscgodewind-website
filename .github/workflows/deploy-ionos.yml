@@ -1,4 +1,4 @@
-name: Website automatisch zu IONOS uebertragen
+name: Website auf IONOS deployen
 
 on:
   push:
@@ -7,21 +7,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  sftp-deploy:
-    name: SFTP Upload zu IONOS
+  deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Aktuellen Stand aus GitHub laden
+      - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Dateien per SFTP auf IONOS-Webspace uebertragen
+      - name: SFTP Deploy zu IONOS
         uses: wlixcc/SFTP-Deploy-Action@v1.2.5
         with:
-          server: ${{ secrets.IONOS_FTP_SERVER }}
-          username: ${{ secrets.IONOS_FTP_USER }}
-          password: ${{ secrets.IONOS_FTP_PASSWORD }}
+          server: ${{ secrets.SFTP_SERVER }}
+          username: ${{ secrets.SFTP_USERNAME }}
+          password: ${{ secrets.SFTP_PASSWORD }}
           port: 22
           local_path: './*'
           remote_path: '/'
-          sftpArgs: '-o ConnectTimeout=10 -o StrictHostKeyChecking=no'
+          sftp_only: true
