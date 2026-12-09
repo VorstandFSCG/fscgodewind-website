@@ -13,14 +13,14 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v5
 
-      - name: SFTP Sync zu IONOS
+      - name: FTPS Sync zu IONOS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.IONOS_FTP_SERVER }}
           username: ${{ secrets.IONOS_FTP_USER }}
           password: ${{ secrets.IONOS_FTP_PASSWORD }}
           protocol: ftps
-         local-dir: ./
+          local-dir: ./
           server-dir: /
           exclude: |
             **/.git*
