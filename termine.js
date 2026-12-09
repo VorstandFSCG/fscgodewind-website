@@ -5,7 +5,7 @@ const VEREINS_TERMINE = [
     "titel": "Ordentliche Mitgliederversammlung",
     "ort": "Kurklinik",
     "text": "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung, Vertretungsvollmacht und die Anträge auf Mitgliedschaft.",
-    "dokumente": "",
+    "dokumente": "Vollversammlung 23.1.2027.pdf, Antrag auf Mitgliedschaft Ralph Schulze-Schimmelpfennig.pdf, Antrag auf Mitgliedschaft Thomas Bloch.pdf",
     "bilder": "",
     "videos": ""
   },
@@ -14,6 +14,16 @@ const VEREINS_TERMINE = [
     "zeit": "ab 09:00 Uhr",
     "titel": "Arbeitseinsatz Nr. 1",
     "ort": "Vereinshafen Wustrow",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "05.05.–09.05.2027",
+    "zeit": "",
+    "titel": "Männertagstour",
+    "ort": "Treffpunkt Barhöft",
     "text": "",
     "dokumente": "",
     "bilder": "",
@@ -40,46 +50,6 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
-    "datum": "05.05.–09.05.2027",
-    "zeit": "",
-    "titel": "Männertagstour",
-    "ort": "Treffpunkt Barhöft",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "16.05-17.05.2027",
-    "zeit": "ganztägig",
-    "titel": "Geburtstagfeier Bernd Schwalger",
-    "ort": "Clubraum Wustrow",
-    "text": "Geburtstagsfeier Bernd Schwalger",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "04.-06.06.2027",
-    "zeit": "ganztägig",
-    "titel": "Silvana Kieckbusch Jugendweihefeier",
-    "ort": "Clubraum Wustrow",
-    "text": "Silvana Kieckbusch Jugendweihefeier",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "11.06.-13.06.2027",
-    "zeit": "ganztägig",
-    "titel": "Silvia Dabels Private Feier",
-    "ort": "Clubraum Wustrow",
-    "text": "Silvia Dabels Private Feier",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "19.06.2027",
     "zeit": "Uhrzeit folgt",
     "titel": "Sommernachtssegeln",
@@ -90,7 +60,7 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
-    "datum": "02.07.-04.07.2027",
+    "datum": "02.07.–04.07.2027",
     "zeit": "",
     "titel": "Zeesbootregatta",
     "ort": "Vereinshafen Wustrow",
@@ -148,6 +118,36 @@ const VEREINS_TERMINE = [
     "dokumente": "",
     "bilder": "",
     "videos": ""
+  },
+  {
+    "datum": "09.12.2023",
+    "zeit": "23 Uhr",
+    "titel": "adeaf",
+    "ort": "sdfdf",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "09.12.2026",
+    "zeit": "12.00",
+    "titel": "test",
+    "ort": "test",
+    "text": "asdasf",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "02.01.2027",
+    "zeit": "8.00",
+    "titel": "aDaw",
+    "ort": "asfsdf",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
   }
 ];
 
@@ -156,6 +156,12 @@ const CLUB_INTERN_PASSWORT = "awhsg10";
 const CLUB_INTERN_HINWEIS = "Willkommen im internen Mitgliederbereich des FSC Godewind e.V. Hier findet Ihr alle offiziellen Vereinsdokumente, Ordnungen und Protokolle.";
 
 const CLUB_INTERN_DOKUMENTE = [
+  {
+    titel: "Weisungsgebundene Stimmrechtsvollmacht (Mitgliederversammlung)",
+    kategorie: "Formulare & Anträge",
+    stand: "Online-Formular",
+    datei: "vollmacht.html"
+  },
   {
     titel: "Satzung des FSC Godewind",
     kategorie: "Satzung & Ordnungen",
