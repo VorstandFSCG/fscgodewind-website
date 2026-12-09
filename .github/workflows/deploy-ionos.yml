@@ -16,9 +16,9 @@ jobs:
       - name: SFTP Deploy zu IONOS
         uses: wlixcc/SFTP-Deploy-Action@v1.2.5
         with:
-          server: ${{ secrets.SFTP_SERVER }}
-          username: ${{ secrets.SFTP_USERNAME }}
-          password: ${{ secrets.SFTP_PASSWORD }}
+          server: ${{ access-5022065089.webspace-host.com }}
+          username: ${{ su1370442 }}
+          password: ${{ Ionos18347# }}
           port: 22
           local_path: './*'
           remote_path: '/'
