@@ -30,8 +30,9 @@ if (!$name || !$email || !$bevollm || !$datum || !isset($_POST['bestaetigung']))
     exit;
 }
 
-$empfaenger = 'info@godewind-wustrow.de';
-$betreff    = "Stimmrechtsvollmacht MV ($datum) – $name";
+$absender   = 'info@fscgodewind-wustrow.de';
+$empfaenger = 'info@fscgodewind-wustrow.de';
+$betreff    = '=?UTF-8?B?' . base64_encode("Stimmrechtsvollmacht MV ($datum) – $name") . '?=';
 
 $text  = "Neue weisungsgebundene Stimmrechtsvollmacht\n";
 $text .= "===========================================\n\n";
@@ -52,20 +53,27 @@ if ($bemerkungen !== '') {
 }
 $text .= "Eingegangen am: " . date('d.m.Y H:i:s') . " Uhr\n";
 
-$headers  = "From: FSC Godewind Website <info@godewind-wustrow.de>\r\n";
+$headers  = "MIME-Version: 1.0\r\n";
+$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+$headers .= "From: FSC Godewind Website <$absender>\r\n";
 $headers .= "Reply-To: $email\r\n";
 $headers .= "Cc: $email\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
-if (mail($empfaenger, $betreff, $text, $headers)) {
+$gesendet = @mail($empfaenger, $betreff, $text, $headers, "-f $absender");
+if (!$gesendet) {
+    $gesendet = @mail($empfaenger, $betreff, $text, $headers);
+}
+
+if ($gesendet) {
     echo json_encode([
         'success' => true,
         'message' => 'Vielen Dank! Ihre Stimmrechtsvollmacht wurde an den Vorstand übermittelt und eine Kopie an Ihre E-Mail-Adresse gesendet.'
     ]);
 } else {
+    $err = error_get_last();
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Der Server konnte die E-Mail nicht versenden. Bitte drucken Sie die Vollmacht aus und übergeben Sie sie direkt.'
+        'message' => 'Mailversand serverseitig abgelehnt: ' . ($err['message'] ?? 'PHP mail() hat false zurückgegeben.')
     ]);
 }
