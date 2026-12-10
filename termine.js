@@ -2,8 +2,8 @@ const VEREINS_TERMINE = [
   {
     "datum": "29.11.2026",
     "zeit": "",
-    "titel": "Das erste Eis im Winter 2026",
-    "ort": "Vereinshafen",
+    "titel": "Das erste Eis im Winter 2026 im Clubhafen",
+    "ort": "Clubhafen",
     "text": "",
     "dokumente": "",
     "bilder": "IMG-20261130-WA0000.jpg, motion_photo_114825760372937401.jpg, motion_photo_6087038221385381835.jpg, motion_photo_7024762126940492745.jpg, motion_photo_7197146917868499137.jpg",
