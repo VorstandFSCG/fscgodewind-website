@@ -4,23 +4,27 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Repository auschecken
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
-      - name: SFTP Sync zu IONOS
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+      - name: Nur geänderte Dateien per SFTP synchronisieren
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          username: ${{ secrets.IONOS_FTP_USER }}
-          server: access-5022065089.webspace-host.com
-          password: ${{ secrets.IONOS_FTP_PASSWORD }}
+          server: ${{ secrets.SFTP_SERVER }}
+          username: ${{ secrets.SFTP_USERNAME }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          protocol: sftp
           port: 22
-          local_path: './*'
-          remote_path: '/website/'
-          sftp_only: true
-          sftpArgs: '-o StrictHostKeyChecking=no'
+          local-dir: ./
+          server-dir: /website/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/README.md
+            **/videos/**
