@@ -13,11 +13,10 @@
       --text: #1f2937;
       --muted: #52606d;
       --border: #d9e2ec;
+      --row-alt: #f8fafc;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -34,19 +33,11 @@
       text-align: center;
     }
 
-    header h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.5rem;
-    }
-
-    header p {
-      margin: 0;
-      opacity: 0.9;
-      font-size: 0.98rem;
-    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.45rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
 
     main {
-      max-width: 960px;
+      max-width: 820px;
       margin: 1.5rem auto 3rem;
       padding: 0 1rem;
     }
@@ -55,111 +46,297 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    .actions {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      align-items: center;
       justify-content: space-between;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: center;
     }
 
     .btn {
       display: inline-block;
-      padding: 0.65rem 1.1rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background-color: #e6eef5;
-      color: var(--primary);
-    }
-
-    .btn-secondary:hover {
-      background-color: #d5e3ef;
-    }
-
-    .hint {
-      margin: 0.85rem 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .pdf-wrapper {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    .pdf-frame {
-      width: 100%;
-      height: 85vh;
-      min-height: 760px;
       border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary { background-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-secondary { background-color: #e6eef5; color: var(--primary); }
+    .btn-secondary:hover { background-color: #d5e3ef; }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 0 0 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .field-group {
+      margin-bottom: 1rem;
+    }
+
+    label.block-label {
       display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="date"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd2d9;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .inline-input {
+      width: 90px !important;
+      display: inline-block;
+      margin: 0 0.4rem;
+    }
+
+    table.vote-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    table.vote-table th,
+    table.vote-table td {
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.vote-table th.center,
+    table.vote-table td.center {
+      text-align: center;
+      width: 95px;
+    }
+
+    table.vote-table tr:nth-child(even) {
+      background-color: var(--row-alt);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .submit-area {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Fischländischer Segelclub Godewind e.V.</h1>
-    <p>Rückmeldung &amp; Stimmrechtsvollmacht zur Vollversammlung am 23.01.2027 (09:30 Uhr, Ostsee Kurklinik Fischland)</p>
+    <h1>Rückmeldung zur Vollversammlung des FSC Godewind</h1>
+    <p>am 23.01.2027 um 09:30 Uhr in der Ostsee Kurklinik Fischland</p>
   </header>
 
   <main>
-    <div class="card">
-      <div class="actions">
-        <div class="btn-group">
-          <a class="btn btn-primary" href="vollmacht.pdf" download="vollmacht.pdf">
-            Ausfüllbares PDF herunterladen
-          </a>
-          <a class="btn btn-secondary" href="vollmacht.pdf" target="_blank" rel="noopener">
-            PDF in neuem Tab öffnen
-          </a>
-        </div>
-        <a class="btn btn-secondary" href="../index.html">← Zurück zur Startseite</a>
-      </div>
-      <p class="hint">
-        <strong>Hinweis zum Ausfüllen:</strong> Sie können das Formular direkt unten am Bildschirm ausfüllen, anschließend über das Drucken- bzw. Speichern-Symbol (<em>„Mit Ihren Änderungen speichern“</em>) sichern und unterschrieben an <strong>info@fscgodewind-wustrow.de</strong> senden oder dem/der Bevollmächtigten mitgeben.
-      </p>
+    <div class="card top-bar">
+      <a class="btn btn-secondary" href="../index.html">← Zurück zur Startseite</a>
+      <a class="btn btn-secondary" href="vollmacht.pdf" download="vollmacht.pdf">Formular alternativ als PDF laden</a>
     </div>
 
-    <div class="pdf-wrapper">
-      <object class="pdf-frame" data="vollmacht.pdf" type="application/pdf">
-        <div style="padding: 2rem; text-align: center;">
-          <p>Ihr Browser zeigt das PDF nicht direkt eingebettet an.</p>
-          <a class="btn btn-primary" href="vollmacht.pdf" download="vollmacht.pdf">
-            Ausfüllbares PDF jetzt herunterladen
-          </a>
+    <form class="card" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="0aa6542d-9de0-4ae7-acc3-93f6cc6fa592">
+      <input type="hidden" name="subject" value="Rückmeldung / Vollmacht Vollversammlung 23.01.2027">
+      <input type="hidden" name="from_name" value="FSC Godewind Website">
+
+      <h2>1. Teilnahme &amp; Stimmrechtsvollmacht</h2>
+
+      <div class="field-group">
+        Ich/wir nehme(n) mit
+        <input class="inline-input" type="number" name="Teilnehmerzahl" min="0" max="20" placeholder="0">
+        Personen teil.
+      </div>
+
+      <div class="field-group">
+        <label class="block-label" for="bevollmaechtigter">
+          Ich werde vertreten durch Vollmacht. Bevollmächtigt ist Sportfreund/in:
+        </label>
+        <input type="text" id="bevollmaechtigter" name="Bevollmaechtigter" placeholder="Vor- und Nachname des/der Bevollmächtigten">
+      </div>
+
+      <h2>2. Abstimmung zu Tagesordnungspunkten</h2>
+
+      <table class="vote-table">
+        <thead>
+          <tr>
+            <th>Tagesordnungspunkt</th>
+            <th class="center">Ja</th>
+            <th class="center">Nein</th>
+            <th class="center">Enthaltung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#5 – Entlastung des Vorstandes</strong></td>
+            <td class="center"><input type="radio" name="TOP_5_Entlastung_Vorstand" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_5_Entlastung_Vorstand" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_5_Entlastung_Vorstand" value="Enthaltung"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>#6 – Aufnahmeanträge: Als Fördermitglied</h3>
+      <table class="vote-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="center">Ja</th>
+            <th class="center">Nein</th>
+            <th class="center">Enthaltung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Peter Gallin</td>
+            <td class="center"><input type="radio" name="TOP_6_Foerdermitglied_Peter_Gallin" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Foerdermitglied_Peter_Gallin" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Foerdermitglied_Peter_Gallin" value="Enthaltung"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>#6 – Aufnahmeanträge: Als Vollmitglied nach Ablauf der Probezeit</h3>
+      <table class="vote-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="center">Ja</th>
+            <th class="center">Nein</th>
+            <th class="center">Enthaltung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ulrike Schlüter</td>
+            <td class="center"><input type="radio" name="TOP_6_Ulrike_Schlueter" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Ulrike_Schlueter" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Ulrike_Schlueter" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Fabian Behrendt</td>
+            <td class="center"><input type="radio" name="TOP_6_Fabian_Behrendt" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Fabian_Behrendt" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Fabian_Behrendt" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Ralph Schulze-Schimmelpfennig</td>
+            <td class="center"><input type="radio" name="TOP_6_Ralph_Schulze_Schimmelpfennig" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Ralph_Schulze_Schimmelpfennig" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Ralph_Schulze_Schimmelpfennig" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Torsten Raths</td>
+            <td class="center"><input type="radio" name="TOP_6_Torsten_Raths" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Torsten_Raths" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Torsten_Raths" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Louis Mengel</td>
+            <td class="center"><input type="radio" name="TOP_6_Louis_Mengel" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Louis_Mengel" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Louis_Mengel" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Alexander Bloch</td>
+            <td class="center"><input type="radio" name="TOP_6_Alexander_Bloch" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Alexander_Bloch" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Alexander_Bloch" value="Enthaltung"></td>
+          </tr>
+          <tr>
+            <td>Danny Haake</td>
+            <td class="center"><input type="radio" name="TOP_6_Danny_Haake" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_6_Danny_Haake" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_6_Danny_Haake" value="Enthaltung"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="vote-table" style="margin-top: 1.25rem;">
+        <tbody>
+          <tr>
+            <td><strong>#7 – Gebührenordnung</strong></td>
+            <td class="center"><input type="radio" name="TOP_7_Gebuehrenordnung" value="Ja"></td>
+            <td class="center"><input type="radio" name="TOP_7_Gebuehrenordnung" value="Nein"></td>
+            <td class="center"><input type="radio" name="TOP_7_Gebuehrenordnung" value="Enthaltung"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 style="margin-top: 1.75rem;">3. Absender &amp; Bestätigung</h2>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="block-label" for="name_druckschrift">Name in Druckschrift *</label>
+          <input type="text" id="name_druckschrift" name="Name_Druckschrift" required placeholder="Vor- und Nachname des Mitglieds">
         </div>
-      </object>
-    </div>
+        <div class="field-group">
+          <label class="block-label" for="datum">Datum *</label>
+          <input type="date" id="datum" name="Datum" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="block-label" for="email">E-Mail-Adresse (für Rückfragen/Bestätigung) *</label>
+          <input type="email" id="email" name="email" required placeholder="mitglied@beispiel.de">
+        </div>
+        <div class="field-group">
+          <label class="block-label" for="unterschrift">Digitale Unterschrift (Name eingeben) *</label>
+          <input type="text" id="unterschrift" name="Digitale_Unterschrift" required placeholder="Vor- und Nachname zur Bestätigung">
+        </div>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn btn-primary">Rückmeldung / Vollmacht jetzt absenden</button>
+      </div>
+      <p class="note">
+        Mit dem Absenden werden Ihre Angaben verschlüsselt an den Vorstand des FSC Godewind (info@fscgodewind-wustrow.de) übermittelt.
+      </p>
+    </form>
   </main>
 
 </body>
