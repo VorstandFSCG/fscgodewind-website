@@ -1,5 +1,45 @@
 const VEREINS_TERMINE = [
   {
+    "datum": "09.12.2023",
+    "zeit": "23 Uhr",
+    "titel": "adeaf",
+    "ort": "sdfdf",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "29.11.2026",
+    "zeit": "",
+    "titel": "Das erste Eis im Winter 2026",
+    "ort": "Vereinshafen",
+    "text": "",
+    "dokumente": "",
+    "bilder": "IMG-20261130-WA0000.jpg, motion_photo_114825760372937401.jpg, motion_photo_6087038221385381835.jpg, motion_photo_7024762126940492745.jpg, motion_photo_7197146917868499137.jpg",
+    "videos": ""
+  },
+  {
+    "datum": "09.12.2026",
+    "zeit": "12.00",
+    "titel": "test",
+    "ort": "test",
+    "text": "asdasf",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "02.01.2027",
+    "zeit": "8.00",
+    "titel": "aDaw",
+    "ort": "asfsdf",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
     "datum": "23.01.2027",
     "zeit": "09:30 Uhr",
     "titel": "Ordentliche Mitgliederversammlung",
@@ -20,16 +60,6 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
-    "datum": "05.05.–09.05.2027",
-    "zeit": "",
-    "titel": "Männertagstour",
-    "ort": "Treffpunkt Barhöft",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "08.05.2027",
     "zeit": "Uhrzeit folgt",
     "titel": "Saisonstart (Anmotoren und Ansegeln)",
@@ -44,6 +74,16 @@ const VEREINS_TERMINE = [
     "zeit": "11:00 Uhr",
     "titel": "Godewindregatta",
     "ort": "Saaler Bodden / Hafen Wustrow",
+    "text": "",
+    "dokumente": "",
+    "bilder": "",
+    "videos": ""
+  },
+  {
+    "datum": "05.05.–09.05.2027",
+    "zeit": "",
+    "titel": "Männertagstour",
+    "ort": "Treffpunkt Barhöft",
     "text": "",
     "dokumente": "",
     "bilder": "",
@@ -114,36 +154,6 @@ const VEREINS_TERMINE = [
     "zeit": "",
     "titel": "Stammtisch Nr. 2",
     "ort": "Ort folgt",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "09.12.2023",
-    "zeit": "23 Uhr",
-    "titel": "adeaf",
-    "ort": "sdfdf",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "09.12.2026",
-    "zeit": "12.00",
-    "titel": "test",
-    "ort": "test",
-    "text": "asdasf",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "02.01.2027",
-    "zeit": "8.00",
-    "titel": "aDaw",
-    "ort": "asfsdf",
     "text": "",
     "dokumente": "",
     "bilder": "",
