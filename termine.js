@@ -1,15 +1,5 @@
 const VEREINS_TERMINE = [
   {
-    "datum": "09.12.2023",
-    "zeit": "23 Uhr",
-    "titel": "adeaf",
-    "ort": "sdfdf",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "29.11.2026",
     "zeit": "",
     "titel": "Das erste Eis im Winter 2026",
