@@ -10,16 +10,6 @@ const VEREINS_TERMINE = [
     "videos": ""
   },
   {
-    "datum": "09.12.2026",
-    "zeit": "12.00",
-    "titel": "test",
-    "ort": "test",
-    "text": "asdasf",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
     "datum": "23.01.2027",
     "zeit": "09:30 Uhr",
     "titel": "Ordentliche Mitgliederversammlung",
