@@ -12,19 +12,17 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Nur geänderte Dateien per FTPS synchronisieren
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.IONOS_FTP_SERVER }}
-          username: ${{ secrets.IONOS_FTP_USER }}
-          password: ${{ secrets.IONOS_FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          local-dir: ./
-          server-dir: /website/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/README.md
-            **/videos/**
+      - name: lftp installieren
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Nur geänderte Dateien per SFTP synchronisieren
+        env:
+          HOST: ${{ secrets.IONOS_FTP_SERVER }}
+          USER: ${{ secrets.IONOS_FTP_USER }}
+          PASS: ${{ secrets.IONOS_FTP_PASSWORD }}
+        run: |
+          lftp -u "$USER","$PASS" sftp://"$HOST" -e "
+            set sftp:auto-confirm yes;
+            mirror --reverse --only-newer --verbose --exclude-glob .git* --exclude-glob .github* --exclude-glob videos/ ./ /website/;
+            quit
+          "
