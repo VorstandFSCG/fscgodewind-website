@@ -1,3 +1,4 @@
+
 const VEREINS_TERMINE = [
   {
     "datum": "29.11.2026",
@@ -158,7 +159,7 @@ const CLUB_INTERN_DOKUMENTE = [
     titel: "Gebührenordnung / Beitragsordnung",
     kategorie: "Satzung & Ordnungen",
     stand: "2027",
-    datei: "Gebührenordnung FSCG ab 1.1.27.pdf"
+    datei: "Gebuehrenordnung_FSCG.pdf"
   },
   {
     titel: "Clubraumordnung",
