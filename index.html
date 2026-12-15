@@ -156,7 +156,7 @@
     .dropdown-inhalt button:hover { background: var(--sky); }
     .nav-item:hover .dropdown-inhalt { display: block; }
 
-    /* GROSSER HERO-KOPFBEREICH MIT VOLLEM, LEUCHTENDEM HAFENBILD */
+    /* GROSSER HERO-KOPFBEREICH */
     .hero {
       position: relative;
       background-color: var(--navy);
@@ -174,10 +174,7 @@
       padding: 60px 20px 85px 20px;
       text-align: center;
     }
-    .hero-inner {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .hero-inner { max-width: 900px; margin: 0 auto; }
     .hero-tag {
       display: inline-block;
       background: rgba(15, 41, 66, 0.55);
@@ -283,11 +280,7 @@
     .quick-text span { font-size: 13px; color: var(--muted); }
 
     /* HAUPTCONTAINER */
-    .container {
-      max-width: 1160px;
-      margin: 0 auto 50px auto;
-      padding: 0 16px;
-    }
+    .container { max-width: 1160px; margin: 0 auto 50px auto; padding: 0 16px; }
     .sektion-box {
       background: white;
       border-radius: 14px;
@@ -300,14 +293,7 @@
     .unterseite.sichtbar { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    h2 {
-      color: var(--navy);
-      font-size: 28px;
-      margin-top: 0;
-      margin-bottom: 16px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
+    h2 { color: var(--navy); font-size: 28px; margin-top: 0; margin-bottom: 16px; font-weight: 800; letter-spacing: -0.3px; }
     h3 { color: var(--navy); font-weight: 700; }
 
     /* MODERNE KACHELN */
@@ -371,19 +357,8 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.06);
       max-width: 215px;
     }
-    .qr-karte img {
-      width: 160px;
-      height: 160px;
-      display: block;
-      margin: 0 auto 8px auto;
-    }
-    .qr-karte span {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-    }
+    .qr-karte img { width: 160px; height: 160px; display: block; margin: 0 auto 8px auto; }
+    .qr-karte span { display: block; font-size: 12px; font-weight: 700; color: var(--navy); line-height: 1.3; }
 
     /* TERMINE & ARCHIV */
     .termin-karte {
@@ -419,12 +394,7 @@
       display: inline-block;
     }
     .button:hover { background-color: var(--navy); }
-    .unterpunkt-details {
-      display: none;
-      padding: 20px;
-      border-top: 1px solid var(--border);
-      background-color: #ffffff;
-    }
+    .unterpunkt-details { display: none; padding: 20px; border-top: 1px solid var(--border); background-color: #ffffff; }
     .dokument-link {
       display: inline-block;
       margin: 10px 10px 0 0;
@@ -439,14 +409,86 @@
     }
     .dokument-link:hover { background: var(--sky); color: white; }
 
-    /* GOOGLE KALENDER EMBED */
-    .google-embed-box {
+    /* EIGENER CLUBRAUM-MONATSKALENDER (EASYVEREIN) */
+    .kal-box {
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 24px;
       background: white;
     }
+    .kal-kopf {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--navy);
+      color: white;
+      gap: 10px;
+    }
+    .kal-kopf h4 { margin: 0; font-size: 18px; }
+    .kal-nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .kal-nav-btn:hover { background: var(--sky); }
+    .kal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .kal-wochentag {
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 4px;
+      background: #f1f5f9;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+    .kal-tag {
+      min-height: 78px;
+      padding: 6px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      background: #ffffff;
+    }
+    .kal-tag:nth-child(7n) { border-right: none; }
+    .kal-tag.leer { background: #f8fafc; }
+    .kal-tag.heute { background: #f0f9ff; }
+    .kal-tag.belegt { background: #fef2f2; }
+    .kal-tag-nr { font-weight: 700; color: var(--navy); margin-bottom: 4px; display: block; }
+    .kal-tag.heute .kal-tag-nr { color: var(--sky); }
+    .kal-eintrag {
+      background: #dc2626;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .kal-legende {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #f8fafc;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kal-punkt { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 
     .clubraum-intro { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid var(--border); }
     .clubraum-intro img { max-width: 260px; border-radius: 8px; }
@@ -484,7 +526,6 @@
     footer a { color: var(--gold); text-decoration: none; margin: 0 10px; cursor: pointer; font-weight: 600; }
     footer a:hover { text-decoration: underline; color: white; }
 
-    /* ANPASSUNGEN FÜR TABLETS & SMARTPHONES */
     @media (max-width: 768px) {
       .hero { min-height: 360px; padding: 38px 15px 60px 15px; }
       .hero p { font-size: 15px; }
@@ -497,9 +538,10 @@
       h2 { font-size: 22px; }
       .mitglied-top-grid { grid-template-columns: 1fr; text-align: center; }
       .qr-karte { margin: 0 auto; }
+      .kal-tag { min-height: 58px; padding: 4px; font-size: 12px; }
+      .kal-eintrag { font-size: 10px; }
     }
 
-    /* DRUCK-LAYOUT DIN A4 QUERFORMAT */
     @page { size: A4 landscape; margin: 10mm; }
     @media print {
       body { background: white !important; color: black; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -665,7 +707,7 @@
         </form>
       </section>
 
-      <!-- MITGLIED WERDEN (NUR LINK & QR-CODE) -->
+      <!-- MITGLIED WERDEN -->
       <section id="seite-mitglied" class="unterseite">
         <span class="feature-badge">Digitaler Aufnahmeantrag</span>
         <h2>📝 Mitglied werden im FSC Godewind</h2>
@@ -702,15 +744,12 @@
           <img src="bilder/clubraum-aussen.jpg" onerror="this.onerror=null;this.src='https://image.jimcdn.com/app/cms/image/transf/dimension=478x10000:format=jpg/path/sb61be5af070fed2f/image/id6fda6cb3d4706a0/version/1699958126/image.jpg';" alt="Clubraum FSC Godewind">
           <div class="clubraum-intro-text">
             <h3 style="margin-top: 0;">Nutzung & Reservierung unseres Clubraumes</h3>
-            <p style="margin-bottom:0;">Unten siehst du alle aktuellen Clubraum-Belegungen sowie den Vereinskalender. Freie Tage kannst du bequem über das Formular <strong>„Clubraum-Reservierung anfragen“</strong> darunter beim Vorstand anfragen.</p>
+            <p style="margin-bottom:0;">Unten siehst du alle aktuellen Clubraum-Belegungen in der Monatsansicht. Freie Tage kannst du bequem über das Formular <strong>„Clubraum-Reservierung anfragen“</strong> darunter beim Vorstand anfragen.</p>
           </div>
         </div>
 
-        <div id="clubraum-terminliste" style="margin-bottom: 24px;"></div>
-
         <h3 style="margin-bottom: 10px;">📅 Aktueller Belegungskalender (Monatsansicht)</h3>
-        <div class="google-embed-box">
-        <iframe src="https://calendar.google.com/calendar/embed?src=af806f9ffb5219abe78ff0bbe208af9fcd5127f719b93060213891d16c60dc06%40group.calendar.google.com&ctz=Europe%2FBerlin" style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+        <div id="clubraum-monatskalender" class="kal-box"></div>
 
         <form id="clubraum-form" action="https://formspree.io/f/mnpdepaz" method="POST" class="nicht-drucken anfrage-box">
           <input type="hidden" name="_subject" value="Neue Clubraum-Reservierungsanfrage (FSC Godewind)">
@@ -852,7 +891,7 @@
         <hr style="border:0; border-top:1px solid var(--border); margin: 25px 0;">
         <h3>Datenschutzerklärung (DSGVO)</h3>
         <p style="font-size: 14px; color: #475569;">
-          Diese Webseite kommt ohne Werbe- oder Tracking-Cookies aus. Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage innerhalb des Vereins verwendet. Auf den Unterseiten „Anfahrt“ (OpenStreetMap), „Wind & Wetter“ (Windy) und „Belegung Clubraum“ (Google Kalender) werden Inhalte der jeweiligen Anbieter geladen.
+          Diese Webseite kommt ohne Werbe- oder Tracking-Cookies aus. Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage innerhalb des Vereins verwendet. Auf den Unterseiten „Anfahrt“ (OpenStreetMap) und „Wind & Wetter“ (Windy) werden Inhalte der jeweiligen Anbieter geladen.
         </p>
         <h4 style="color: var(--navy); margin-top: 18px; margin-bottom: 6px;">Kontakt- und Buchungsformular (Formspree)</h4>
         <p style="font-size: 14px; color: #475569;">
@@ -877,8 +916,76 @@
 
   <script src="termine.js"></script>
   <script src="archiv.js"></script>
+  <script src="clubraum-kalender.js"></script>
 
   <script>
+    var aktuellesKalenderDatum = new Date();
+
+    function zeichneClubraumKalender(jahr, monat) {
+      var container = document.getElementById('clubraum-monatskalender');
+      if (!container) return;
+
+      var monatsNamen = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+      var wochentage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+      var belegungen = (typeof CLUBRAUM_BELEGUNG !== 'undefined') ? CLUBRAUM_BELEGUNG : [];
+      var standText = (typeof CLUBRAUM_STAND !== 'undefined') ? ("Stand: " + CLUBRAUM_STAND) : "Wird geladen...";
+
+      var ersterTag = new Date(jahr, monat, 1);
+      var startWochentag = (ersterTag.getDay() + 6) % 7; // Montag = 0
+      var tageImMonat = new Date(jahr, monat + 1, 0).getDate();
+      var heute = new Date();
+      var heuteStr = heute.getFullYear() + "-" + String(heute.getMonth() + 1).padStart(2, '0') + "-" + String(heute.getDate()).padStart(2, '0');
+
+      var html = '<div class="kal-kopf">' +
+        '<button type="button" class="kal-nav-btn nicht-drucken" onclick="wechselKalenderMonat(-1)">◀ Zurück</button>' +
+        '<h4>' + monatsNamen[monat] + ' ' + jahr + '</h4>' +
+        '<button type="button" class="kal-nav-btn nicht-drucken" onclick="wechselKalenderMonat(1)">Weiter ▶</button>' +
+      '</div><div class="kal-grid">';
+
+      wochentage.forEach(function(wt) {
+        html += '<div class="kal-wochentag">' + wt + '</div>';
+      });
+
+      for (var i = 0; i < startWochentag; i++) {
+        html += '<div class="kal-tag leer"></div>';
+      }
+
+      for (var tag = 1; tag <= tageImMonat; tag++) {
+        var datumStr = jahr + "-" + String(monat + 1).padStart(2, '0') + "-" + String(tag).padStart(2, '0');
+        var tagesTermine = belegungen.filter(function(b) {
+          return datumStr >= b.start && datumStr <= b.ende;
+        });
+
+        var klassen = "kal-tag";
+        if (datumStr === heuteStr) klassen += " heute";
+        if (tagesTermine.length > 0) klassen += " belegt";
+
+        html += '<div class="' + klassen + '"><span class="kal-tag-nr">' + tag + '</span>';
+        tagesTermine.forEach(function(b) {
+          var zeitInfo = b.zeit && b.zeit !== "ganztägig" ? (" (" + b.zeit + ")") : "";
+          html += '<div class="kal-eintrag" title="' + b.titel + zeitInfo + '">Belegt' + zeitInfo + '</div>';
+        });
+        html += '</div>';
+      }
+
+      var rest = (7 - ((startWochentag + tageImMonat) % 7)) % 7;
+      for (var r = 0; r < rest; r++) {
+        html += '<div class="kal-tag leer"></div>';
+      }
+
+      html += '</div><div class="kal-legende">' +
+        '<div><span class="kal-punkt" style="background:#dc2626;"></span>Belegt &nbsp;&nbsp; <span class="kal-punkt" style="background:#ffffff; border:1px solid #cbd5e1;"></span>Frei</div>' +
+        '<div>' + standText + ' (Synchronisiert mit easyVerein)</div>' +
+      '</div>';
+
+      container.innerHTML = html;
+    }
+
+    function wechselKalenderMonat(delta) {
+      aktuellesKalenderDatum.setMonth(aktuellesKalenderDatum.getMonth() + delta);
+      zeichneClubraumKalender(aktuellesKalenderDatum.getFullYear(), aktuellesKalenderDatum.getMonth());
+    }
+
     function bindeFormspreeFormular(formId, statusId, erfolgsText) {
       var form = document.getElementById(formId);
       var statusEl = document.getElementById(statusId);
@@ -941,7 +1048,7 @@
       var doks = (typeof CLUB_INTERN_DOKUMENTE !== 'undefined') ? CLUB_INTERN_DOKUMENTE : [
         { titel: "Satzung des FSC Godewind", kategorie: "Satzung & Ordnungen", stand: "Aktuelle Fassung", datei: "Satzung.pdf" },
         { titel: "Hafen- und Platzordnung", kategorie: "Satzung & Ordnungen", stand: "2026", datei: "Hafenordnung.pdf" },
-        { titel: "Gebührenordnung / Beitragsordnung", kategorie: "Satzung & Ordnungen", stand: "2026", datei: "Gebuehrenordnung.pdf" },
+        { titel: "Gebührenordnung / Beitragsordnung", kategorie: "Satzung & Ordnungen", stand: "2027", datei: "Gebuehrenordnung_FSCG.pdf" },
         { titel: "Aufnahmeantrag / Mitgliedsantrag", kategorie: "Formulare & Anträge", stand: "", datei: "Aufnahmeantrag.pdf" }
       ];
 
@@ -1049,7 +1156,6 @@
     function baueJahrestermineUndArchivAuf() {
       var aktContainer = document.getElementById('automatische-terminliste');
       var archContainer = document.getElementById('automatische-archivliste');
-      var clubraumContainer = document.getElementById('clubraum-terminliste');
       var basisTermine = (typeof VEREINS_TERMINE !== 'undefined') ? VEREINS_TERMINE.slice() : [];
       var altesArchiv = (typeof ARCHIV_ALT !== 'undefined') ? ARCHIV_ALT : [];
 
@@ -1066,19 +1172,6 @@
         aktContainer.innerHTML = aktuelleListe.length > 0
           ? aktuelleListe.map(function(t, i) { return erzeugeTerminKarteHtml(t, i, 'akt'); }).join('')
           : '<p>Aktuell sind keine Termine eingetragen.</p>';
-      }
-
-      if (clubraumContainer) {
-        var clubraumTermine = aktuelleListe.filter(function(t) {
-          var ortText = (t.ort || '').toLowerCase();
-          var titelText = (t.titel || '').toLowerCase();
-          return ortText.indexOf('clubraum') !== -1 || titelText.indexOf('clubraum') !== -1;
-        });
-
-        clubraumContainer.innerHTML = clubraumTermine.length > 0
-          ? '<h3 style="margin-bottom: 10px;">🏠 Gebuchte Clubraum-Termine</h3>' +
-            clubraumTermine.map(function(t, i) { return erzeugeTerminKarteHtml(t, i, 'cr'); }).join('')
-          : '<p style="color: #64748b; font-size: 14px;">Aktuell liegen keine eingetragenen Clubraum-Reservierungen vor.</p>';
       }
 
       if (archContainer) {
@@ -1099,6 +1192,7 @@
       bindeFormspreeFormular("clubraum-form", "clubraum-status", "✅ Vielen Dank! Deine Reservierungsanfrage wurde erfolgreich an den Vorstand gesendet.");
       bindeFormspreeFormular("mitsegel-form", "mitsegel-status", "✅ Vielen Dank! Deine Mitsegel-Anfrage wurde gesendet – wir melden uns in Kürze bei dir.");
 
+      zeichneClubraumKalender(aktuellesKalenderDatum.getFullYear(), aktuellesKalenderDatum.getMonth());
       baueJahrestermineUndArchivAuf();
       baueInternDokumenteAuf();
     });
