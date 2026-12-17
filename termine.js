@@ -31,16 +31,6 @@ const VEREINS_TERMINE = [
   },
   {
     "datum": "08.05.2027",
-    "zeit": "Uhrzeit folgt",
-    "titel": "Saisonstart (Anmotoren und Ansegeln)",
-    "ort": "Vereinshafen Wustrow",
-    "text": "",
-    "dokumente": "",
-    "bilder": "",
-    "videos": ""
-  },
-  {
-    "datum": "08.05.2027",
     "zeit": "11:00 Uhr",
     "titel": "Godewindregatta",
     "ort": "Saaler Bodden / Hafen Wustrow",
