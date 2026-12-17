@@ -84,7 +84,7 @@ const VEREINS_TERMINE = [
     "zeit": "Uhrzeit folgt",
     "titel": "Absegeln",
     "ort": "Vereinshafen Wustrow",
-    "text": "",
+    "text": "Das war`s schon wieder",
     "dokumente": "",
     "bilder": "",
     "videos": ""
