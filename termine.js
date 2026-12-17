@@ -64,7 +64,7 @@ const VEREINS_TERMINE = [
     "zeit": "",
     "titel": "Zeesbootregatta",
     "ort": "Vereinshafen Wustrow",
-    "text": "",
+    "text": "Genauer Ablauf folgt",
     "dokumente": "",
     "bilder": "",
     "videos": ""
