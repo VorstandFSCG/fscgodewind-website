@@ -114,7 +114,7 @@ const VEREINS_TERMINE = [
     "zeit": "",
     "titel": "Stammtisch Nr. 2",
     "ort": "Ort folgt",
-    "text": "",
+    "text": "In Planung",
     "dokumente": "",
     "bilder": "",
     "videos": ""
