@@ -94,7 +94,7 @@ const VEREINS_TERMINE = [
     "zeit": "09:00 Uhr",
     "titel": "Arbeitseinsatz Nr. 2",
     "ort": "Vereinshafen Wustrow",
-    "text": "",
+    "text": "Herbstputz!!!",
     "dokumente": "",
     "bilder": "",
     "videos": ""
