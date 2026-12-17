@@ -74,7 +74,7 @@ const VEREINS_TERMINE = [
     "zeit": "Uhrzeit folgt",
     "titel": "Flaschensuchen",
     "ort": "Vereinshafen Wustrow",
-    "text": "",
+    "text": "Das Fest!, Ablauf wie gehabt",
     "dokumente": "",
     "bilder": "",
     "videos": ""
