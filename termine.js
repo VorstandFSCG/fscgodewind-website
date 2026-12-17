@@ -34,7 +34,7 @@ const VEREINS_TERMINE = [
     "zeit": "11:00 Uhr",
     "titel": "Godewindregatta",
     "ort": "Saaler Bodden / Hafen Wustrow",
-    "text": "",
+    "text": "Dieses Jahr werden wird die Godewindregatta mit dem Ansegeln konbinieren",
     "dokumente": "",
     "bilder": "",
     "videos": ""
