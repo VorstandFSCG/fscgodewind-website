@@ -54,7 +54,7 @@ const VEREINS_TERMINE = [
     "zeit": "Uhrzeit folgt",
     "titel": "Sommernachtssegeln",
     "ort": "Saaler Bodden / Hafen Wustrow",
-    "text": "",
+    "text": "Diese Veranstaltung ist noch nicht mit dem Permin e.V. abgestimmt. Informationen folgen zum gegebenen Zeitpunkt",
     "dokumente": "",
     "bilder": "",
     "videos": ""
