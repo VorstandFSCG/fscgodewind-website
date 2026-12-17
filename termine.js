@@ -44,7 +44,7 @@ const VEREINS_TERMINE = [
     "zeit": "",
     "titel": "Männertagstour",
     "ort": "Treffpunkt Barhöft",
-    "text": "",
+    "text": "Die Teilnehmer der Tour treffen sich wie gewohnt mittwochabends in Barhöft",
     "dokumente": "",
     "bilder": "",
     "videos": ""
