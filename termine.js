@@ -1,4 +1,3 @@
-
 const VEREINS_TERMINE = [
   {
     "datum": "29.11.2026",
@@ -25,7 +24,7 @@ const VEREINS_TERMINE = [
     "zeit": "ab 09:00 Uhr",
     "titel": "Arbeitseinsatz Nr. 1",
     "ort": "Vereinshafen Wustrow",
-    "text": "",
+    "text": "Genaue Planung folgt",
     "dokumente": "",
     "bilder": "",
     "videos": ""
