@@ -14,8 +14,8 @@ const VEREINS_TERMINE = [
     "zeit": "09:30 Uhr",
     "titel": "Ordentliche Mitgliederversammlung",
     "ort": "Kurklinik",
-    "text": "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung, Vertretungsvollmacht.",
-    "dokumente": "Vollversammlung 23.1.2027.pdf, Antrag auf Mitgliedschaft Ralph Schulze-Schimmelpfennig.pdf, Antrag auf Mitgliedschaft Thomas Bloch.pdf, Tagesordnung_Vollversammlung_2027.pdf, Rückmeldung_zur_Vollversammlung_2027.pdf",
+    "text": "Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung und die Rückmeldung/Vertretungsvollmacht.",
+    "dokumente": "Tagesordnung_Vollversammlung_2027.pdf, Rückmeldung_zur_Vollversammlung_2027.pdf",
     "bilder": "",
     "videos": ""
   },
