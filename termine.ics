@@ -7,7 +7,7 @@ X-WR-CALNAME:FSC Godewind Vereinstermine
 X-WR-TIMEZONE:Europe/Berlin
 BEGIN:VEVENT
 UID:fscg-20261129-0@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:Das erste Eis im Winter 2026 im Clubhafen
@@ -15,16 +15,16 @@ LOCATION:Clubhafen
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270123-1@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;TZID=Europe/Berlin:20270123T093000
 DTEND;TZID=Europe/Berlin:20270123T123000
 SUMMARY:Ordentliche Mitgliederversammlung
 LOCATION:Kurklinik
-DESCRIPTION:Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung, Vertretungsvollmacht.
+DESCRIPTION:Liebe Sportfreundinnen und Sportfreunde,\nhiermit laden wir herzlich zur Mitgliederversammlung am 23.1.2027 ein.\nAnliegend findet Ihr die Einladung und die Rückmeldung/Vertretungsvollmacht.
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270424-2@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;TZID=Europe/Berlin:20270424T090000
 DTEND;TZID=Europe/Berlin:20270424T120000
 SUMMARY:Arbeitseinsatz Nr. 1
@@ -33,7 +33,7 @@ DESCRIPTION:Genaue Planung folgt
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270508-3@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;TZID=Europe/Berlin:20270508T110000
 DTEND;TZID=Europe/Berlin:20270508T140000
 SUMMARY:Godewindregatta
@@ -42,7 +42,7 @@ DESCRIPTION:Dieses Jahr werden wird die Godewindregatta mit dem Ansegeln konbini
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270509-4@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Männertagstour
@@ -51,7 +51,7 @@ DESCRIPTION:Die Teilnehmer der Tour treffen sich wie gewohnt mittwochabends in B
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270619-5@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
 SUMMARY:Sommernachtssegeln
@@ -60,7 +60,7 @@ DESCRIPTION:Diese Veranstaltung ist noch nicht mit dem Permin e.V. abgestimmt. I
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270704-6@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:Zeesbootregatta
@@ -69,7 +69,7 @@ DESCRIPTION:Genauer Ablauf folgt
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270731-7@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
 SUMMARY:Flaschensuchen
@@ -78,7 +78,7 @@ DESCRIPTION:Das Fest!, Ablauf wie gehabt
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20270925-8@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 SUMMARY:Absegeln
@@ -87,7 +87,7 @@ DESCRIPTION:Das war`s schon wieder
 END:VEVENT
 BEGIN:VEVENT
 UID:fscg-20271009-9@fscgodewind-wustrow.de
-DTSTAMP:20261220T130745Z
+DTSTAMP:20261220T135438Z
 DTSTART;TZID=Europe/Berlin:20271009T090000
 DTEND;TZID=Europe/Berlin:20271009T120000
 SUMMARY:Arbeitseinsatz Nr. 2
